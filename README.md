@@ -6,7 +6,7 @@ Edit the file, save it and open it in a browser.
 ```
 index.html      the whole site: styles, homepage, every case study and the small scripts
 images/         screenshots, one folder per project (bim/, nosql/, rfid/)
-fonts/          the three fonts the site uses
+fonts/          the three fonts the site uses (Bricolage Grotesque, Instrument Sans, IBM Plex Mono)
 cv/             optional public CV (PDF)
 favicon.svg     browser tab icon
 ```
@@ -22,7 +22,7 @@ Search `index.html` for these capital headings (Ctrl+F / Cmd+F):
 
 | Heading in the file           | What it contains                                                    |
 | ----------------------------- | ------------------------------------------------------------------- |
-| `<style>` (top of the file)   | colours, fonts, layout. Colours are the `--color-…` lines near the top |
+| `<style>` (top of the file)   | colours, fonts, layout. Brand colours are `--navy`, `--paper` and `--lime` in `:root` |
 | `HEADER / NAVIGATION`         | the top menu                                                        |
 | `HOMEPAGE`                    | `ABOUT`, `EXPERIENCE`, `PROJECTS`, `SKILLS`, `CONTACT`              |
 | `CASE STUDY: <title>`         | one block per project page                                          |
@@ -32,16 +32,25 @@ Each case study is an `<article class="case-study case" id="...">`. It stays hid
 with its id, for example `index.html#rfid-lab-management`. So any link with `href="#rfid-lab-management"`
 opens that page, and the homepage hides while it is open. The ids are:
 
-`nosql-grading-system`, `rfid-lab-management`, `ai-driven-bim-management`, `geant4-xrf-simulation`,
-`smart-production-challenge`.
+`nosql-grading-system`, `rfid-lab-management`, `ai-driven-bim-management`, `geant4-xrf-simulation`.
+
+## Colours and the hero
+
+- **Colours:** `:root` near the top of `<style>` defines the three brand colours (`--navy` #0B3048,
+  `--paper` #F2F0E9, `--lime` #B9F12F) and the roles built from them (`--color-text`, `--color-surface`…).
+  The whole page stays navy; lime highlights the project tags, status badges, links and contact buttons.
+- **Hero:** the island is an inline SVG under `ABOUT` (`<div class="hero__scene">`). Each drifting cloud is one
+  `<svg class="cloud" style="--x: …; --y: …; --w: …; --o: …; --d: …">` line: `--x`/`--y` position, `--w` width,
+  `--o` opacity, `--d` how long one crossing takes. Motion stops when the hero is off-screen and is switched off
+  for visitors who ask their system for reduced motion.
 
 ## Images
 
 All screenshots are in `images/<project>/`:
 
-- `images/nosql/` — 4 NoSQL before/after screenshots
+- `images/nosql/` — 4 historical (2025) before/after screenshots and 3 V3 Moodle test screenshots
 - `images/rfid/` — 7 RFID screenshots
-- `images/bim/` — 15 BIM screenshots
+- `images/bim/` — 2 original team-prototype screenshots and 8 BIM v0.5.0 screenshots (synthetic Riverside Clinic demo project)
 
 ### Replace a screenshot
 
