@@ -1,0 +1,4713 @@
+<!doctype html>
+<!--
+  Duc Anh Nguyen — portfolio, as ONE file.
+
+  HOW THIS FILE IS ORGANIZED (search for the CAPITAL headings):
+    1. <style>            colours, fonts and layout for the whole site
+    2. HEADER / NAVIGATION
+    3. HOMEPAGE           About, Experience, Projects (cards), Skills, Contact
+    4. CASE STUDY: ...    one <article class="case" id="..."> per project page.
+                          A card link such as href="#rfid-lab-management" opens it.
+    5. ENLARGED SCREENSHOT DIALOG, FOOTER, SCRIPTS
+
+  Images live in images/<project>/ next to this file. See README.md for how
+  to add or replace a screenshot, project, skill or the CV.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duc Anh Nguyen — AI & Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Duc Anh Nguyen, a final-year Data Engineering and Artificial Intelligence student at SAMK building software for automated grading, RFID laboratory management, AI for construction and scientific simulation."
+    />
+    <meta name="author" content="Duc Anh Nguyen" />
+    <meta name="theme-color" content="#111318" />
+    <link rel="canonical" href="https://ducanhnguyen05.netlify.app/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta property="og:title" content="Duc Anh Nguyen — AI & Software Engineer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Duc Anh Nguyen, a final-year Data Engineering and Artificial Intelligence student at SAMK building software for automated grading, RFID laboratory management, AI for construction and scientific simulation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ducanhnguyen05.netlify.app/" />
+    <meta property="og:site_name" content="Duc Anh Nguyen" />
+    <style>
+      /* Fonts: files in fonts/ (Latin subsets of the original self-hosted fonts) */
+      @font-face {
+        font-family: "Instrument Sans Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400 700;
+        src: url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2-variations");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+          U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Instrument Sans Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400 700;
+        src: url(fonts/instrument-sans-latin-ext-wght-normal.woff2) format("woff2-variations");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+          U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Inter Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url(fonts/inter-latin-wght-normal.woff2) format("woff2-variations");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+          U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Inter Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2-variations");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+          U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400;
+        src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 500;
+        src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");
+      }
+
+      /* Self-hosted SIL Open Font License typefaces bundled via Fontsource */
+
+      :root {
+        /* Core required visual tokens */
+        --color-bg: #111318;
+        --color-surface: #191d26;
+        --color-surface-raised: #1f2430;
+        --color-text: #f3f4f6;
+        --color-text-secondary: #a7b0be;
+        --color-accent: #8be3ca;
+        --color-accent-hover: #aaebd8;
+        --color-on-accent: #111318;
+
+        /* Structural hairline rules (neutral, non-glowing) */
+        --color-border: #272d3a;
+        --color-border-strong: #374052;
+        --color-accent-tint: rgba(139, 227, 202, 0.08);
+
+        /* Typography */
+        --font-heading:
+          "Instrument Sans Variable", "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-body: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        /* Layout metrics */
+        --container-max: 72rem; /* 1152px */
+        --prose-max: 68ch;
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
+        /* Offset for in-page anchors below the sticky header */
+        --header-offset: 4.5rem;
+      }
+
+      /* Reset & Base */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        overflow-x: clip;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      img,
+      svg {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* Headings */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-heading);
+        color: var(--color-text);
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: -0.022em;
+        line-height: 1.2;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      /* Links & Keyboard Focus */
+      a {
+        color: var(--color-accent);
+        text-decoration: none;
+        transition:
+          color var(--transition-fast),
+          background-color var(--transition-fast),
+          border-color var(--transition-fast);
+      }
+
+      a:hover {
+        color: var(--color-accent-hover);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      /* Skip to content link for keyboard accessibility */
+      .skip-link {
+        position: absolute;
+        top: -3.5rem;
+        left: 1rem;
+        z-index: 100;
+        padding: 0.55rem 0.95rem;
+        background-color: var(--color-accent);
+        color: var(--color-on-accent);
+        font-family: var(--font-heading);
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-radius: var(--radius-sm);
+      }
+
+      .skip-link:focus {
+        top: 0.75rem;
+        color: var(--color-on-accent);
+      }
+
+      /* Screen-reader-only text */
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Keep anchored sections clear of the sticky header */
+      section[id] {
+        scroll-margin-top: var(--header-offset);
+      }
+
+      /* Container */
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+
+      /* Site Header */
+      .site-header {
+        border-bottom: 1px solid var(--color-border);
+        background-color: rgba(17, 19, 24, 0.92);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+
+      .site-header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 3.6rem;
+        padding-block: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .site-brand {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.65rem;
+        color: var(--color-text);
+        font-family: var(--font-heading);
+        font-weight: 600;
+        font-size: 0.98rem;
+        letter-spacing: -0.015em;
+      }
+
+      .site-brand:hover {
+        color: var(--color-accent);
+      }
+
+      .site-brand__mark {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: var(--color-accent);
+        display: inline-block;
+        transform: translateY(-1px);
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.35rem;
+        flex-wrap: wrap;
+      }
+
+      .site-nav__link {
+        color: var(--color-text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding-block: 0.2rem;
+      }
+
+      .site-nav__link:hover,
+      .site-nav__link[aria-current="page"] {
+        color: var(--color-text);
+      }
+
+      /* Compact Hero */
+      .hero {
+        padding-top: 2.35rem;
+        padding-bottom: 2.1rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .hero__eyebrow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        margin-bottom: 0.8rem;
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+      }
+
+      .hero__name {
+        color: var(--color-text);
+        font-weight: 600;
+        font-family: var(--font-heading);
+      }
+
+      .hero__sep {
+        color: var(--color-border-strong);
+      }
+
+      .hero__mono-tag {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--color-accent);
+        letter-spacing: 0.02em;
+      }
+
+      .hero__title {
+        font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+        line-height: 1.13;
+        letter-spacing: -0.028em;
+        max-width: 24ch;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero__lead {
+        font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+        color: var(--color-text-secondary);
+        max-width: 66ch;
+        line-height: 1.58;
+        margin-bottom: 1.35rem;
+      }
+
+      .hero__role {
+        margin-bottom: 0.45rem;
+      }
+
+      /* About introduction (paragraphs editable in src/data/profile.ts) */
+      .about__text {
+        max-width: 66ch;
+        margin-bottom: 1.15rem;
+      }
+
+      .about__text p {
+        font-size: clamp(0.98rem, 1.3vw, 1.06rem);
+        color: var(--color-text-secondary);
+        line-height: 1.66;
+      }
+
+      .about__text p + p {
+        margin-top: 0.85rem;
+      }
+
+      .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--color-text);
+        margin-bottom: 1.35rem;
+      }
+
+      .availability__dot {
+        flex: none;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: var(--color-accent);
+        box-shadow: 0 0 0 3px var(--color-accent-tint);
+      }
+
+      .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.7rem;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        font-family: var(--font-heading);
+        font-size: 0.88rem;
+        font-weight: 600;
+        line-height: 1.2;
+        padding: 0.62rem 1.05rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background-color var(--transition-fast),
+          color var(--transition-fast),
+          border-color var(--transition-fast),
+          transform var(--transition-fast);
+      }
+
+      .btn--primary {
+        background-color: var(--color-accent);
+        color: var(--color-on-accent);
+      }
+
+      .btn--primary:hover {
+        background-color: var(--color-accent-hover);
+        color: var(--color-on-accent);
+      }
+
+      .btn--secondary {
+        background-color: var(--color-surface);
+        color: var(--color-text);
+        border-color: var(--color-border-strong);
+      }
+
+      .btn--secondary:hover {
+        background-color: var(--color-surface-raised);
+        color: var(--color-text);
+        border-color: var(--color-text-secondary);
+      }
+
+      .btn__arrow {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+      }
+
+      /* Sections */
+      .section {
+        padding-block: 2.65rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .section:last-of-type {
+        border-bottom: none;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-header__title {
+        font-size: clamp(1.28rem, 2vw, 1.55rem);
+        letter-spacing: -0.02em;
+      }
+
+      .section-header__meta {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--color-text-secondary);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      /* Technology Labels (IBM Plex Mono, restrained) */
+      .tech-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.15rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 0.6rem;
+      }
+
+      .tech-list__item {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-text-secondary);
+        background-color: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        padding: 0.18rem 0.5rem;
+        line-height: 1.4;
+      }
+
+      /* Project status label */
+      .status-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1.3;
+        padding: 0.16rem 0.5rem;
+        border-radius: 999px;
+        border: 1px solid var(--color-border-strong);
+        color: var(--color-text-secondary);
+        white-space: nowrap;
+      }
+
+      .status-label__dot {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background-color: var(--color-text-secondary);
+      }
+
+      .status-label--done {
+        color: var(--color-accent);
+        border-color: rgba(139, 227, 202, 0.35);
+        background-color: var(--color-accent-tint);
+      }
+
+      .status-label--done .status-label__dot {
+        background-color: var(--color-accent);
+      }
+
+      .project-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-heading);
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--color-accent);
+      }
+
+      .project-cta:hover {
+        color: var(--color-accent-hover);
+      }
+
+      /* Compact project card grid: two columns on desktop, one on narrow screens */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem;
+      }
+
+      .project-card {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 1.3rem 1.35rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        transition: border-color var(--transition-fast);
+      }
+
+      .project-card:hover,
+      .project-card:focus-within {
+        border-color: var(--color-border-strong);
+      }
+
+      .project-card__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .project-card__title {
+        font-size: 1.14rem;
+        line-height: 1.3;
+        margin-bottom: 0.55rem;
+      }
+
+      .project-card__title a {
+        color: var(--color-text);
+      }
+
+      .project-card__title a:hover {
+        color: var(--color-accent);
+      }
+
+      .project-card__summary {
+        color: var(--color-text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .project-card__bottom {
+        margin-top: auto;
+        width: 100%;
+      }
+
+      .project-card__bottom .tech-list {
+        margin-bottom: 0.95rem;
+      }
+
+      /* System Diagrams (SVG) */
+      .arch-figure {
+        margin: 0;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .arch-figure--compact {
+        background-color: var(--color-bg);
+      }
+
+      .arch-figure__canvas {
+        padding: 0.85rem 0.85rem 0.5rem;
+        background-color: var(--color-bg);
+      }
+
+      .arch-svg {
+        width: 100%;
+        height: auto;
+      }
+
+      .svg-mono-label {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+
+      .svg-mono-note {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .svg-node-title {
+        font-family: var(--font-heading);
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .svg-node-sub {
+        font-family: var(--font-body);
+        font-size: 11.2px;
+      }
+
+      .arch-figure__caption {
+        padding: 0.7rem 1rem;
+        border-top: 1px solid var(--color-border);
+        background-color: var(--color-surface);
+        color: var(--color-text-secondary);
+        font-size: 0.81rem;
+        line-height: 1.5;
+      }
+
+      .arch-figure--compact .arch-figure__caption {
+        font-size: 0.78rem;
+        padding: 0.6rem 0.85rem;
+      }
+
+      .arch-figure__tag {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-right: 0.5rem;
+      }
+
+      /* Experience */
+      .experience-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+
+      .experience-item {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
+        gap: 1.5rem;
+        padding: 1.3rem 1.35rem;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+      }
+
+      .experience-item__role {
+        font-size: 1.08rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .experience-item__org {
+        font-size: 0.88rem;
+        color: var(--color-text);
+        line-height: 1.5;
+        margin-bottom: 0.3rem;
+      }
+
+      .experience-item__period {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--color-accent);
+      }
+
+      .experience-item__bullets {
+        margin: 0;
+        padding-left: 1.1rem;
+        color: var(--color-text-secondary);
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .experience-item__bullets li + li {
+        margin-top: 0.45rem;
+      }
+
+      .experience-item__bullets li::marker {
+        color: var(--color-accent);
+      }
+
+      .entry-item__link {
+        display: inline-block;
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      /* Skills: stacked categories with wrapping tags */
+      .skills {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+      }
+
+      .skills__category {
+        margin: 0 0 0.65rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+      }
+
+      .skills__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .skills__tag {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--color-text);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        padding: 0.35rem 0.75rem;
+        line-height: 1.4;
+      }
+
+      /* Case Study Page Layout */
+      .case-study {
+        padding-top: 2rem;
+        padding-bottom: 3.5rem;
+      }
+
+      .case-study__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--color-text-secondary);
+        margin-bottom: 1.5rem;
+      }
+
+      .case-study__back:hover {
+        color: var(--color-accent);
+      }
+
+      .case-study__header {
+        max-width: 52rem;
+        margin-bottom: 1.85rem;
+      }
+
+      .case-study__eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--color-accent);
+        margin-bottom: 0.6rem;
+      }
+
+      .case-study__title {
+        font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+        line-height: 1.16;
+        margin-bottom: 0.85rem;
+      }
+
+      .case-study__status {
+        margin-bottom: 1rem;
+      }
+
+      .case-study__summary {
+        font-size: 1.05rem;
+        color: var(--color-text-secondary);
+        line-height: 1.62;
+        max-width: var(--prose-max);
+        margin-bottom: 1.25rem;
+      }
+
+      .case-study__facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: 0.85rem;
+        padding: 1rem 1.15rem;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        margin-bottom: 2rem;
+      }
+
+      .fact-item__label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.2rem;
+      }
+
+      .fact-item__value {
+        font-size: 0.9rem;
+        color: var(--color-text);
+        font-weight: 500;
+      }
+
+      .case-study__diagram {
+        max-width: 54rem;
+        margin-bottom: 2.25rem;
+      }
+
+      /* Long-form Case Study Prose */
+      .prose {
+        max-width: 54rem;
+        color: var(--color-text);
+        font-size: 1rem;
+        line-height: 1.72;
+      }
+
+      .prose h2 {
+        font-size: 1.32rem;
+        margin-top: 2.15rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .prose h2:first-child {
+        margin-top: 0;
+      }
+
+      .prose h3 {
+        font-size: 1.06rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .prose h4 {
+        font-size: 0.95rem;
+        margin-top: 1.35rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .prose p {
+        color: var(--color-text-secondary);
+        margin-bottom: 1.05rem;
+      }
+
+      .prose strong {
+        color: var(--color-text);
+        font-weight: 600;
+      }
+
+      .prose em {
+        color: var(--color-text-secondary);
+      }
+
+      .prose ul,
+      .prose ol {
+        color: var(--color-text-secondary);
+        padding-left: 1.3rem;
+        margin-top: 0;
+        margin-bottom: 1.15rem;
+      }
+
+      .prose li {
+        margin-bottom: 0.55rem;
+      }
+
+      .prose code {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        background-color: var(--color-surface);
+        color: var(--color-text);
+        padding: 0.12rem 0.36rem;
+        border-radius: 4px;
+        border: 1px solid var(--color-border);
+      }
+
+      .prose a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Text stays at reading width; embedded diagrams may use the wider column */
+      .prose > :not(.prose-embed) {
+        max-width: var(--prose-max);
+      }
+
+      .prose-embed {
+        margin-block: 1.5rem 1.85rem;
+      }
+
+      .prose .prose-note {
+        font-size: 0.85rem;
+        font-style: italic;
+        margin-top: 1.5rem;
+      }
+
+      /* Sub-project phases with their own status */
+      .prose .phase-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+      }
+
+      .prose .phase-list__item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin: 0;
+        padding: 0.75rem 1rem;
+      }
+
+      .prose .phase-list__item + .phase-list__item {
+        border-top: 1px solid var(--color-border);
+      }
+
+      .phase-list__name {
+        font-family: var(--font-heading);
+        font-weight: 600;
+        color: var(--color-text);
+        font-size: 0.95rem;
+      }
+
+      .phase-list__period {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--color-text-secondary);
+      }
+
+      /* Responsive HTML flow diagrams (src/components/diagrams) */
+      .diagram__canvas {
+        padding: 1.15rem;
+      }
+
+      .diagram p,
+      .diagram ul,
+      .diagram ol,
+      .diagram li {
+        margin: 0;
+        padding: 0;
+      }
+
+      .diagram ul,
+      .diagram ol {
+        list-style: none;
+      }
+
+      .dg-node {
+        min-width: 0;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-sm);
+        padding: 0.65rem 0.75rem;
+        line-height: 1.4;
+      }
+
+      /* List-item nodes (workflow steps) must keep their padding after the list reset */
+      .diagram li.dg-node {
+        padding: 0.65rem 0.75rem;
+      }
+
+      .dg-node--accent {
+        border-color: rgba(139, 227, 202, 0.55);
+      }
+
+      .diagram .dg-node__kicker {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+        margin-bottom: 0.2rem;
+      }
+
+      .diagram .dg-node__title {
+        font-family: var(--font-heading);
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--color-text);
+        line-height: 1.3;
+      }
+
+      .diagram .dg-node__title--mono {
+        font-family: var(--font-mono);
+        font-weight: 500;
+        font-size: 0.78rem;
+        overflow-wrap: anywhere;
+      }
+
+      .diagram .dg-node__sub,
+      .diagram .dg-node__list {
+        font-size: 0.75rem;
+        color: var(--color-text-secondary);
+        line-height: 1.45;
+        margin-top: 0.25rem;
+      }
+
+      .diagram .dg-node__list li::before {
+        content: "· ";
+        color: var(--color-accent);
+      }
+
+      /* Connector: horizontal by default, vertical with --v or on narrow screens */
+      .dg-arrow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        min-width: 1.75rem;
+        padding-inline: 0.3rem;
+      }
+
+      .dg-arrow__label {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        text-align: center;
+        line-height: 1.3;
+        color: var(--color-text-secondary);
+      }
+
+      .dg-arrow__line {
+        position: relative;
+        display: block;
+        width: 100%;
+        min-width: 1.1rem;
+        height: 1.5px;
+        background-color: var(--color-text-secondary);
+      }
+
+      .dg-arrow__line::after,
+      .dg-arrow--both .dg-arrow__line::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+      }
+
+      .dg-arrow__line::after {
+        right: -1px;
+        border-left: 6px solid var(--color-text-secondary);
+      }
+
+      .dg-arrow--both .dg-arrow__line::before {
+        left: -1px;
+        border-right: 6px solid var(--color-text-secondary);
+      }
+
+      .dg-arrow--v {
+        flex-direction: row-reverse;
+        justify-content: center;
+        align-items: stretch;
+        gap: 0.55rem;
+        min-height: 2.4rem;
+        padding: 0.3rem 0;
+      }
+
+      .dg-arrow--v .dg-arrow__label {
+        align-self: center;
+        text-align: left;
+      }
+
+      .dg-arrow--v .dg-arrow__line {
+        width: 1.5px;
+        min-width: 0;
+        height: auto;
+        min-height: 1.6rem;
+      }
+
+      .dg-arrow--v .dg-arrow__line::after,
+      .dg-arrow--v.dg-arrow--both .dg-arrow__line::before {
+        top: auto;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        border-top: 0;
+        border-bottom: 0;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+      }
+
+      .dg-arrow--v .dg-arrow__line::after {
+        bottom: -1px;
+        border-top: 6px solid var(--color-text-secondary);
+      }
+
+      .dg-arrow--v.dg-arrow--both .dg-arrow__line::before {
+        top: -1px;
+        border-bottom: 6px solid var(--color-text-secondary);
+      }
+
+      .dg-group {
+        position: relative;
+        border: 1.25px dashed var(--color-border-strong);
+        border-radius: var(--radius-md);
+        padding: 1.75rem 0.7rem 0.7rem;
+      }
+
+      .diagram .dg-group__label {
+        position: absolute;
+        top: 0.5rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+      }
+
+      .dg-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .diagram .dg-return {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 0.85rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px dashed var(--color-border-strong);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.02em;
+        color: var(--color-text-secondary);
+        line-height: 1.45;
+      }
+
+      .dg-return__icon {
+        color: var(--color-accent);
+        font-size: 0.85rem;
+      }
+
+      .dg-return--muted .dg-return__icon {
+        color: var(--color-text-secondary);
+      }
+
+      /* NoSQL architecture */
+      .dg-nosql {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 3.3fr);
+        align-items: center;
+      }
+
+      .dg-nosql__row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr);
+        align-items: center;
+      }
+
+      /* RFID tracking architecture */
+      .dg-track {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 6.5rem minmax(0, 1.1fr) auto minmax(0, 1fr);
+        grid-template-areas:
+          "ant a1 rdr a2 api a3 db"
+          ".   .  .   .  va  .  ."
+          ".   .  .   .  dash dash dash";
+        align-items: center;
+      }
+
+      .dg-track__ant {
+        grid-area: ant;
+      }
+      .dg-track__a1 {
+        grid-area: a1;
+      }
+      .dg-track__rdr {
+        grid-area: rdr;
+      }
+      .dg-track__a2 {
+        grid-area: a2;
+      }
+      .dg-track__api {
+        grid-area: api;
+      }
+      .dg-track__a3 {
+        grid-area: a3;
+      }
+      .dg-track__db {
+        grid-area: db;
+      }
+      .dg-track__va {
+        grid-area: va;
+        justify-self: start;
+        padding-left: 1.5rem;
+      }
+      .dg-track__dash {
+        grid-area: dash;
+      }
+
+      /* RFID print–scan–save workflow */
+      .dg-steps {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: stretch;
+      }
+
+      .dg-steps__arrow {
+        display: flex;
+      }
+
+      /* Case-study screenshot galleries (src/components/ScreenshotGallery.astro) */
+      .shots {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .shots__row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .shot {
+        margin: 0;
+        min-width: 0;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .prose .shot__label {
+        margin: 0;
+        padding: 0.5rem 0.85rem;
+        border-bottom: 1px solid var(--color-border);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+      }
+
+      .shot__link {
+        display: block;
+        cursor: zoom-in;
+        background-color: var(--color-bg);
+      }
+
+      .shot__link img {
+        width: 100%;
+        height: auto;
+        transition: opacity var(--transition-fast);
+      }
+
+      .shot__link:hover img {
+        opacity: 0.88;
+      }
+
+      .shot__caption {
+        padding: 0.6rem 0.85rem 0.7rem;
+        border-top: 1px solid var(--color-border);
+        color: var(--color-text-secondary);
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      .prose .shots__caption {
+        margin: 0.65rem 0 0;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+      }
+
+      .prose .shots__note {
+        margin: 0.6rem 0 0;
+        font-size: 0.76rem;
+        font-style: italic;
+        color: var(--color-text-secondary);
+      }
+
+      /* Grouped technology stack on case-study pages */
+      .stack-groups {
+        display: grid;
+        gap: 0.55rem;
+        margin: 0 0 1.15rem;
+      }
+
+      .stack-groups__group {
+        display: grid;
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+
+      .stack-groups__label {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+      }
+
+      .stack-groups dd {
+        margin: 0;
+      }
+
+      .stack-groups .tech-list {
+        margin: 0;
+      }
+
+      /* Provisional card without a case study */
+      .project-cta--pending {
+        color: var(--color-text-secondary);
+        font-weight: 500;
+      }
+
+      /* Galleries: equal-height rows and stacked columns */
+      .shots__row--ratio {
+        grid-template-columns: var(--cols);
+      }
+
+      .shots__col {
+        display: grid;
+        gap: 1rem;
+        align-content: start;
+        min-width: 0;
+      }
+
+      /* Chart colors (validated for CVD separation and contrast on the dark canvas) */
+      .bm,
+      .evalp {
+        --viz-1: #1faa8a; /* That Open Components + Fragments / passed */
+        --viz-2: #e06a35; /* ifc-lite */
+        --viz-track: #232835;
+      }
+
+      .bm p,
+      .evalp p,
+      .evalp dl,
+      .evalp dd {
+        margin: 0;
+      }
+
+      /* IFC viewer benchmark */
+      .bm__canvas,
+      .evalp__canvas {
+        padding: 1.1rem 1.15rem 1rem;
+      }
+
+      .bm__head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .prose .bm__title,
+      .prose .evalp__title {
+        font-family: var(--font-heading);
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--color-text);
+      }
+
+      .prose .bm__legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.76rem;
+        color: var(--color-text-secondary);
+      }
+
+      .prose .bm__legend li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0;
+      }
+
+      .bm__swatch {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 2px;
+      }
+
+      .bm__swatch--that-open,
+      .bm__bar--that-open {
+        background-color: var(--viz-1);
+      }
+
+      .bm__swatch--ifc-lite,
+      .bm__bar--ifc-lite {
+        background-color: var(--viz-2);
+      }
+
+      .bm__groups {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .prose .bm__metric {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        margin-bottom: 0.55rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--color-text);
+        line-height: 1.35;
+      }
+
+      .bm__change {
+        flex-shrink: 0;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--color-accent);
+      }
+
+      .bm__row {
+        display: grid;
+        grid-template-columns: 4.1rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.4rem;
+        font-size: 0.74rem;
+        line-height: 1.3;
+      }
+
+      .bm__name {
+        color: var(--color-text-secondary);
+      }
+
+      .bm__track {
+        display: block;
+        height: 0.85rem;
+      }
+
+      .bm__bar {
+        display: block;
+        width: var(--w);
+        min-width: 3px;
+        height: 100%;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .bm__value {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--color-text);
+        text-align: right;
+        min-width: 4.4rem;
+      }
+
+      /* AI evaluation panel */
+      .prose .evalp__title {
+        margin-bottom: 0.85rem;
+      }
+
+      .evalp__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 11rem;
+        gap: 1.25rem;
+        align-items: start;
+      }
+
+      .evalp__table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+      }
+
+      .evalp__row th,
+      .evalp__row td {
+        padding: 0.32rem 0;
+        vertical-align: middle;
+      }
+
+      .evalp__row--overall th,
+      .evalp__row--overall td {
+        border-top: 1px solid var(--color-border);
+        padding-top: 0.55rem;
+      }
+
+      .evalp__label {
+        width: 6.5rem;
+        text-align: left;
+        font-weight: 500;
+        color: var(--color-text);
+      }
+
+      .evalp__meter {
+        padding-inline: 0.5rem 0.75rem !important;
+      }
+
+      .evalp__track {
+        display: block;
+        height: 0.6rem;
+        border-radius: 4px;
+        background-color: var(--viz-track);
+        overflow: hidden;
+      }
+
+      .evalp__fill {
+        display: block;
+        width: var(--w);
+        height: 100%;
+        background-color: var(--viz-1);
+        border-radius: 0 4px 4px 0;
+      }
+
+      .evalp__value {
+        width: 6.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-text);
+        white-space: nowrap;
+      }
+
+      .evalp__unit {
+        color: var(--color-text-secondary);
+      }
+
+      .evalp__latency {
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .evalp__stat {
+        padding: 0.6rem 0.75rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-surface);
+      }
+
+      .prose .evalp__stat-value {
+        font-family: var(--font-heading);
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--color-text);
+        line-height: 1.2;
+      }
+
+      .prose .evalp__stat-label {
+        font-size: 0.72rem;
+        color: var(--color-text-secondary);
+        line-height: 1.35;
+      }
+
+      .evalp__conditions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem 1.25rem;
+        margin-top: 1rem !important;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--color-border);
+        font-size: 0.74rem;
+        line-height: 1.45;
+      }
+
+      .evalp__conditions dt {
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+      }
+
+      .evalp__conditions dd {
+        color: var(--color-text-secondary);
+      }
+
+      /* Development milestones */
+      .prose .milestones {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        overflow: hidden;
+      }
+
+      .prose .milestones__item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0.7rem 0.75rem 0.8rem;
+        border-top: 2px solid var(--color-border-strong);
+        line-height: 1.35;
+      }
+
+      .prose .milestones__item + .milestones__item {
+        border-left: 1px solid var(--color-border);
+      }
+
+      .prose .milestones__item--marked {
+        border-top-color: var(--color-accent);
+      }
+
+      .milestones__version {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--color-accent);
+      }
+
+      .milestones__title {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--color-text);
+      }
+
+      .milestones__state {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+      }
+
+      /* BIM-1 logical architecture */
+      .dg-node--dashed {
+        border-style: dashed;
+      }
+
+      .dg-bim {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.6fr) auto minmax(0, 1.45fr) 6.5rem minmax(0, 1fr);
+        grid-template-areas:
+          "web a1 ngx a2 dj a3 llm"
+          ".   .  .   .  va .  ."
+          ".   .  data data data data data";
+        align-items: center;
+      }
+
+      .dg-bim__web {
+        grid-area: web;
+      }
+      .dg-bim__a1 {
+        grid-area: a1;
+      }
+      .dg-bim__ngx {
+        grid-area: ngx;
+      }
+      .dg-bim__a2 {
+        grid-area: a2;
+      }
+      .dg-bim__dj {
+        grid-area: dj;
+      }
+      .dg-bim__a3 {
+        grid-area: a3;
+      }
+      .dg-bim__llm {
+        grid-area: llm;
+      }
+      .dg-bim__va {
+        grid-area: va;
+      }
+      .dg-bim__data {
+        grid-area: data;
+      }
+
+      .dg-bim__row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+      }
+
+      /* Click-to-enlarge dialog */
+      .lightbox {
+        width: min(96vw, 76rem);
+        max-height: 94vh;
+        padding: 0;
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+      }
+
+      .lightbox::backdrop {
+        background-color: rgba(8, 10, 14, 0.82);
+      }
+
+      .lightbox__bar {
+        display: flex;
+        justify-content: flex-end;
+        padding: 0.45rem 0.5rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .lightbox__close {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--color-text);
+        background-color: var(--color-surface-raised);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-sm);
+        padding: 0.4rem 0.7rem;
+        min-height: 2.25rem;
+        cursor: pointer;
+      }
+
+      .lightbox__img {
+        width: 100%;
+        height: auto;
+        max-height: calc(94vh - 7rem);
+        object-fit: contain;
+        background-color: var(--color-bg);
+      }
+
+      .lightbox__caption {
+        padding: 0.65rem 1rem 0.8rem;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+      }
+
+      /* Optional Spectrum Figure & Verified Evidence Links */
+      .evidence-box {
+        max-width: var(--prose-max);
+        margin-top: 2rem;
+        padding: 1.15rem 1.25rem;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+      }
+
+      .evidence-box__title {
+        font-size: 1rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .evidence-box__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.2rem;
+      }
+
+      .evidence-box__link {
+        font-weight: 500;
+        font-size: 0.92rem;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Case Study Footer Pagination */
+      .case-study__pager {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--color-border);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .pager-link {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 0.95rem 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .pager-link:hover {
+        border-color: var(--color-border-strong);
+      }
+
+      .pager-link--next {
+        text-align: right;
+      }
+
+      .pager-link__dir {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--color-text-secondary);
+      }
+
+      .pager-link__title {
+        font-family: var(--font-heading);
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--color-text);
+      }
+
+      /* Contact & Footer */
+      .contact-panel {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-panel__copy {
+        max-width: 44rem;
+      }
+
+      .contact-panel__title {
+        font-size: 1.2rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .contact-panel__text {
+        font-size: 0.92rem;
+        color: var(--color-text-secondary);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--color-border);
+        padding-block: 1.5rem;
+        color: var(--color-text-secondary);
+        font-size: 0.84rem;
+      }
+
+      .site-footer__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .site-footer__links {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .site-footer__links a {
+        color: var(--color-text-secondary);
+      }
+
+      .site-footer__links a:hover {
+        color: var(--color-accent);
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 640px) {
+        .container {
+          padding-inline: 1.1rem;
+        }
+
+        .site-header__inner {
+          gap: 0.45rem 1rem;
+          padding-block: 0.55rem;
+        }
+
+        .site-nav {
+          gap: 0.85rem;
+          width: 100%;
+        }
+
+        .site-nav__link {
+          font-size: 0.82rem;
+        }
+
+        .hero {
+          padding-top: 1.65rem;
+          padding-bottom: 1.65rem;
+        }
+
+        .hero__eyebrow {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.2rem;
+        }
+
+        .hero__sep {
+          display: none;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-card,
+        .experience-item {
+          padding: 1.1rem;
+        }
+
+        .case-study__pager {
+          grid-template-columns: 1fr;
+        }
+
+        .pager-link--next {
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .experience-item {
+          grid-template-columns: 1fr;
+          gap: 0.9rem;
+        }
+
+        .prose .phase-list__item {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        .phase-list__name {
+          grid-column: 1 / -1;
+        }
+
+        /* Diagrams reflow into a vertical flow */
+        .dg-nosql,
+        .dg-nosql__row,
+        .dg-steps {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .dg-track {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          grid-template-areas:
+            "ant ant"
+            "a1 a1"
+            "rdr rdr"
+            "a2 a2"
+            "api api"
+            "a3 va"
+            "db dash";
+          align-items: start;
+          column-gap: 0.6rem;
+        }
+
+        .dg-track__va {
+          justify-self: center;
+          padding-left: 0;
+        }
+
+        .dg-arrow {
+          flex-direction: row-reverse;
+          justify-content: center;
+          align-items: stretch;
+          gap: 0.55rem;
+          min-height: 2.4rem;
+          padding: 0.3rem 0;
+        }
+
+        .dg-arrow__label {
+          align-self: center;
+          text-align: left;
+        }
+
+        .dg-arrow__line {
+          width: 1.5px;
+          min-width: 0;
+          height: auto;
+          min-height: 1.6rem;
+        }
+
+        .dg-arrow__line::after,
+        .dg-arrow--both .dg-arrow__line::before {
+          top: auto;
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          border-top: 0;
+          border-bottom: 0;
+          border-left: 4px solid transparent;
+          border-right: 4px solid transparent;
+        }
+
+        .dg-arrow__line::after {
+          bottom: -1px;
+          border-top: 6px solid var(--color-text-secondary);
+        }
+
+        .dg-arrow--both .dg-arrow__line::before {
+          top: -1px;
+          border-bottom: 6px solid var(--color-text-secondary);
+        }
+
+        .dg-steps__arrow {
+          justify-content: center;
+        }
+
+        .shots__row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .shot--portrait {
+          justify-self: center;
+          width: min(100%, 15rem);
+        }
+
+        .stack-groups__group {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.35rem;
+        }
+
+        .bm__groups,
+        .evalp__body,
+        .evalp__conditions {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .evalp__latency {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .prose .milestones {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .prose .milestones__item {
+          display: grid;
+          grid-template-columns: 3.6rem minmax(0, 1fr);
+          column-gap: 0.6rem;
+          border-top: 0;
+          border-left: 2px solid var(--color-border-strong);
+        }
+
+        .prose .milestones__item + .milestones__item {
+          border-left: 2px solid var(--color-border-strong);
+          border-top: 1px solid var(--color-border);
+        }
+
+        .prose .milestones__item.milestones__item--marked {
+          border-left-color: var(--color-accent);
+        }
+
+        .milestones__state {
+          grid-column: 2;
+        }
+
+        .dg-bim {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          grid-template-areas:
+            "web web"
+            "a1 a1"
+            "ngx ngx"
+            "a2 a2"
+            "dj dj"
+            "va a3"
+            "data llm";
+          align-items: start;
+          column-gap: 0.6rem;
+        }
+
+        .dg-bim__row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .dg-bim .dg-group {
+          padding-top: 0.6rem;
+        }
+
+        .diagram .dg-bim .dg-group__label {
+          position: static;
+          margin-bottom: 0.5rem;
+        }
+      }
+
+      @media (max-width: 640px) {
+        :root {
+          --header-offset: 6.25rem;
+        }
+      }
+
+      /* Reduced Motion Preferences */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ------------------------------------------------------------------
+   Single-page views: each case study is an <article class="case" id="...">.
+   It is hidden until its #id is in the address bar (a link like
+   href="#rfid-lab-management"); while one is open, the homepage is hidden.
+   ------------------------------------------------------------------ */
+      .case {
+        display: none;
+        scroll-margin-top: var(--header-offset);
+      }
+
+      .case:target {
+        display: block;
+      }
+
+      main:has(.case:target) .home {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" id="skip-to-content"> Skip to main content </a>
+
+    <!-- ==================================================================
+     HEADER / NAVIGATION
+     ================================================================== -->
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-brand" href="#" id="nav-brand-home">
+          <span aria-hidden="true" class="site-brand__mark"></span> <span>Duc Anh Nguyen</span>
+        </a>
+        <nav aria-label="Primary navigation" class="site-nav">
+          <a class="site-nav__link" href="#about" id="nav-about"> About </a
+          ><a class="site-nav__link" href="#experience" id="nav-experience"> Experience </a
+          ><a class="site-nav__link" href="#projects" id="nav-projects"> Projects </a
+          ><a class="site-nav__link" href="#skills" id="nav-skills"> Skills </a
+          ><a class="site-nav__link" href="#contact" id="nav-contact"> Contact </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      <!-- ==================================================================
+     HOMEPAGE (About, Experience, Projects, Skills, Contact)
+     ================================================================== -->
+
+      <div class="home">
+        <!-- ---------- ABOUT ---------- -->
+        <section aria-labelledby="about-heading" class="hero" id="about">
+          <div class="container">
+            <p class="hero__mono-tag hero__role">AI &amp; Software Engineer</p>
+            <h1 class="hero__title" id="about-heading">Duc Anh Nguyen</h1>
+            <div class="about__text">
+              <p>
+                I'm a final-year Data Engineering and Artificial Intelligence student at Satakunta University of Applied
+                Sciences (SAMK), based in Finland. I'm curious about how things work, particularly the logic and
+                algorithms behind intelligent systems.
+              </p>
+              <p>
+                Through my work at SAMK and RoboAI Academy, I've built software for automated university grading,
+                developed RFID-based laboratory management systems, explored computer vision and AI for construction,
+                and worked with scientific simulations for machine learning datasets.
+              </p>
+              <p>
+                My interest in engineering started with mathematics. What I enjoy about solving a problem isn't just
+                finding the answer, but discovering the different ways of getting there. That curiosity shapes how I
+                learn, experiment, and build software.
+              </p>
+            </div>
+            <p class="availability">
+              <span aria-hidden="true" class="availability__dot"></span>
+              <span>Open to opportunities in AI and Software Engineering</span>
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#projects" id="hero-cta-projects">
+                <span>View projects</span> <span aria-hidden="true" class="btn__arrow">↓</span>
+              </a>
+              <a
+                class="btn btn--secondary"
+                href="https://github.com/ducanhnguyen05"
+                id="hero-cta-github"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>GitHub</span> <span aria-hidden="true" class="btn__arrow">↗</span>
+              </a>
+              <a
+                class="btn btn--secondary"
+                href="https://www.linkedin.com/in/ducanh05-nguyen/"
+                id="hero-cta-linkedin"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>LinkedIn</span> <span aria-hidden="true" class="btn__arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- EXPERIENCE ---------- -->
+        <section aria-labelledby="experience-heading" class="section" id="experience">
+          <div class="container">
+            <div class="section-header"><h2 class="section-header__title" id="experience-heading">Experience</h2></div>
+            <ul class="experience-list">
+              <li class="experience-item">
+                <div class="experience-item__meta">
+                  <h3 class="experience-item__role">Teaching Assistant</h3>
+                  <p class="experience-item__org">Satakunta University of Applied Sciences (SAMK) · Pori, Finland</p>
+                  <p class="experience-item__period">May 2025 – September 2025</p>
+                </div>
+                <div class="experience-item__body">
+                  <ul class="experience-item__bullets">
+                    <li>Developed an automated NoSQL grading system integrated with Moodle CodeRunner.</li>
+                    <li>
+                      Implemented API authentication, request locking, and database reset mechanisms to support
+                      consistent execution across student submissions.
+                    </li>
+                    <li>
+                      Collaborated with the course instructor to translate teaching requirements into a working solution
+                      deployed on university infrastructure.
+                    </li>
+                  </ul>
+                  <a class="entry-item__link" href="#nosql-grading-system" id="exp-project-link-0">
+                    Related project: NoSQL Integration with Moodle CodeRunner →
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ---------- PROJECTS (cards link to the case studies below) ---------- -->
+        <section aria-labelledby="projects-heading" class="section" id="projects">
+          <div class="container">
+            <div class="section-header"><h2 class="section-header__title" id="projects-heading">Projects</h2></div>
+            <div class="projects-grid">
+              <article aria-labelledby="project-title-nosql-grading-system" class="project-card">
+                <h3 class="project-card__title" id="project-title-nosql-grading-system">
+                  <a href="#nosql-grading-system" id="card-title-link-nosql-grading-system">
+                    NoSQL Integration with Moodle CodeRunner
+                  </a>
+                </h3>
+                <p class="project-card__summary">
+                  Extended Moodle CodeRunner to support MongoDB and Redis through a Dockerized execution service,
+                  enabling automated grading of NoSQL coursework at SAMK. Built reusable assessment templates and
+                  database command handlers, supporting two academic cohorts.
+                </p>
+                <div class="project-card__bottom">
+                  <ul aria-label="Technologies" class="tech-list">
+                    <li class="tech-list__item">Python</li>
+                    <li class="tech-list__item">FastAPI</li>
+                    <li class="tech-list__item">MongoDB</li>
+                    <li class="tech-list__item">Redis</li>
+                    <li class="tech-list__item">Docker</li>
+                  </ul>
+                  <div class="project-card__footer">
+                    <a
+                      aria-label="Read case study: NoSQL Integration with Moodle CodeRunner"
+                      class="project-cta"
+                      href="#nosql-grading-system"
+                      id="card-cta-nosql-grading-system"
+                    >
+                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                    </a>
+                    <span class="status-label status-label--done">
+                      <span aria-hidden="true" class="status-label__dot"></span>
+                      <span class="visually-hidden">Status: </span>Shipped
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article aria-labelledby="project-title-rfid-lab-management" class="project-card">
+                <h3 class="project-card__title" id="project-title-rfid-lab-management">
+                  <a href="#rfid-lab-management" id="card-title-link-rfid-lab-management">
+                    RFID Lab Management Platform
+                  </a>
+                </h3>
+                <p class="project-card__summary">
+                  Developed an RFID-based asset management platform for RoboAI Academy, combining live tag tracking,
+                  inventory management, and a session-based label registration system. Delivered a functional tracking
+                  demonstrator and a printing application used to label 100+ laboratory items.
+                </p>
+                <div class="project-card__bottom">
+                  <ul aria-label="Technologies" class="tech-list">
+                    <li class="tech-list__item">Python</li>
+                    <li class="tech-list__item">Django</li>
+                    <li class="tech-list__item">MariaDB</li>
+                    <li class="tech-list__item">React</li>
+                    <li class="tech-list__item">TypeScript</li>
+                    <li class="tech-list__item">RFID</li>
+                  </ul>
+                  <div class="project-card__footer">
+                    <a
+                      aria-label="Read case study: RFID Lab Management Platform"
+                      class="project-cta"
+                      href="#rfid-lab-management"
+                      id="card-cta-rfid-lab-management"
+                    >
+                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                    </a>
+                    <span class="status-label status-label--done">
+                      <span aria-hidden="true" class="status-label__dot"></span>
+                      <span class="visually-hidden">Status: </span>Delivered
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article aria-labelledby="project-title-ai-driven-bim-management" class="project-card">
+                <h3 class="project-card__title" id="project-title-ai-driven-bim-management">
+                  <a href="#ai-driven-bim-management" id="card-title-link-ai-driven-bim-management">
+                    BIM Intelligence Platform
+                  </a>
+                </h3>
+                <p class="project-card__summary">
+                  Building a full-stack construction management platform connecting interactive 3D building models with
+                  task management, material logistics and a locally hosted AI assistant. Integrates permission-aware LLM
+                  tool calling, database-grounded answers and natural-language interaction with IFC models.
+                </p>
+                <div class="project-card__bottom">
+                  <ul aria-label="Technologies" class="tech-list">
+                    <li class="tech-list__item">LLM Tool Calling</li>
+                    <li class="tech-list__item">LLM Evaluation</li>
+                    <li class="tech-list__item">vLLM</li>
+                    <li class="tech-list__item">AI Security &amp; RBAC</li>
+                    <li class="tech-list__item">CI/CD</li>
+                  </ul>
+                  <div class="project-card__footer">
+                    <a
+                      aria-label="Read case study: BIM Intelligence Platform"
+                      class="project-cta"
+                      href="#ai-driven-bim-management"
+                      id="card-cta-ai-driven-bim-management"
+                    >
+                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                    </a>
+                    <span class="status-label status-label--neutral">
+                      <span aria-hidden="true" class="status-label__dot"></span>
+                      <span class="visually-hidden">Status: </span>In progress
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article aria-labelledby="project-title-electrical-symbol-detection" class="project-card">
+                <h3 class="project-card__title" id="project-title-electrical-symbol-detection">
+                  Electrical Symbol Detection
+                </h3>
+                <p class="project-card__summary">
+                  Provisional entry. The project description, technologies and case study are being prepared and will be
+                  added after review.
+                </p>
+                <div class="project-card__bottom">
+                  <div class="project-card__footer">
+                    <span class="project-cta project-cta--pending">Case study forthcoming</span>
+                    <span class="status-label status-label--neutral">
+                      <span aria-hidden="true" class="status-label__dot"></span>
+                      <span class="visually-hidden">Status: </span>In progress
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article aria-labelledby="project-title-geant4-xrf-simulation" class="project-card">
+                <h3 class="project-card__title" id="project-title-geant4-xrf-simulation">
+                  <a href="#geant4-xrf-simulation" id="card-title-link-geant4-xrf-simulation">
+                    Geant4 XRF Simulation &amp; Foundation Model Dataset
+                  </a>
+                </h3>
+                <p class="project-card__summary">
+                  Used Geant4 and C++ on a supercomputer to simulate X-ray fluorescence (XRF) spectra across varied
+                  material compositions, generating synthetic spectral data intended for foundation-model training.
+                </p>
+                <div class="project-card__bottom">
+                  <ul aria-label="Technologies" class="tech-list">
+                    <li class="tech-list__item">C++</li>
+                    <li class="tech-list__item">Geant4</li>
+                    <li class="tech-list__item">Supercomputer / HPC</li>
+                    <li class="tech-list__item">XRF Physics Simulation</li>
+                  </ul>
+                  <div class="project-card__footer">
+                    <a
+                      aria-label="Read case study: Geant4 XRF Simulation &amp; Foundation Model Dataset"
+                      class="project-cta"
+                      href="#geant4-xrf-simulation"
+                      id="card-cta-geant4-xrf-simulation"
+                    >
+                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+              <article aria-labelledby="project-title-smart-production-challenge" class="project-card">
+                <h3 class="project-card__title" id="project-title-smart-production-challenge">
+                  <a href="#smart-production-challenge" id="card-title-link-smart-production-challenge">
+                    Smart Production Challenge — Industrial ML &amp; Monitoring
+                  </a>
+                </h3>
+                <p class="project-card__summary">
+                  Our team built a real-time steam-engine monitoring pipeline connecting physical sensors, a Beckhoff
+                  PLC, MQTT messaging, and a Node-RED dashboard, while integrating a Dockerized machine learning model
+                  over HTTP that published JSON predictions back to MQTT.
+                </p>
+                <div class="project-card__bottom">
+                  <ul aria-label="Technologies" class="tech-list">
+                    <li class="tech-list__item">Beckhoff PLC</li>
+                    <li class="tech-list__item">MQTT</li>
+                    <li class="tech-list__item">Node-RED</li>
+                    <li class="tech-list__item">Docker</li>
+                    <li class="tech-list__item">HTTP / JSON ML Inference</li>
+                  </ul>
+                  <div class="project-card__footer">
+                    <a
+                      aria-label="Read case study: Smart Production Challenge — Industrial ML &amp; Monitoring"
+                      class="project-cta"
+                      href="#smart-production-challenge"
+                      id="card-cta-smart-production-challenge"
+                    >
+                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- SKILLS ---------- -->
+        <section aria-labelledby="skills-heading" class="section" id="skills">
+          <div class="container">
+            <div class="section-header"><h2 class="section-header__title" id="skills-heading">Skills</h2></div>
+            <div class="skills">
+              <div class="skills__group">
+                <h3 class="skills__category">Languages</h3>
+                <ul aria-label="Languages" class="skills__tags">
+                  <li class="skills__tag">Python</li>
+                  <li class="skills__tag">C++</li>
+                  <li class="skills__tag">JavaScript</li>
+                  <li class="skills__tag">TypeScript</li>
+                  <li class="skills__tag">SQL</li>
+                  <li class="skills__tag">HTML / CSS</li>
+                </ul>
+              </div>
+              <div class="skills__group">
+                <h3 class="skills__category">AI &amp; Machine Learning</h3>
+                <ul aria-label="AI &amp; Machine Learning" class="skills__tags">
+                  <li class="skills__tag">PyTorch</li>
+                  <li class="skills__tag">Scikit-learn</li>
+                  <li class="skills__tag">YOLO</li>
+                  <li class="skills__tag">OpenCV</li>
+                  <li class="skills__tag">LLM Tool Calling</li>
+                </ul>
+              </div>
+              <div class="skills__group">
+                <h3 class="skills__category">Backend &amp; Frontend</h3>
+                <ul aria-label="Backend &amp; Frontend" class="skills__tags">
+                  <li class="skills__tag">Django</li>
+                  <li class="skills__tag">FastAPI</li>
+                  <li class="skills__tag">React</li>
+                  <li class="skills__tag">REST APIs</li>
+                </ul>
+              </div>
+              <div class="skills__group">
+                <h3 class="skills__category">Databases</h3>
+                <ul aria-label="Databases" class="skills__tags">
+                  <li class="skills__tag">PostgreSQL</li>
+                  <li class="skills__tag">MariaDB</li>
+                  <li class="skills__tag">MongoDB</li>
+                  <li class="skills__tag">Redis</li>
+                </ul>
+              </div>
+              <div class="skills__group">
+                <h3 class="skills__category">DevOps &amp; Cloud</h3>
+                <ul aria-label="DevOps &amp; Cloud" class="skills__tags">
+                  <li class="skills__tag">Docker</li>
+                  <li class="skills__tag">Linux</li>
+                  <li class="skills__tag">Git / CI-CD</li>
+                  <li class="skills__tag">Azure</li>
+                  <li class="skills__tag">Nginx</li>
+                  <li class="skills__tag">systemd</li>
+                </ul>
+              </div>
+              <div class="skills__group">
+                <h3 class="skills__category">Scientific Computing &amp; IoT</h3>
+                <ul aria-label="Scientific Computing &amp; IoT" class="skills__tags">
+                  <li class="skills__tag">Geant4</li>
+                  <li class="skills__tag">HPC</li>
+                  <li class="skills__tag">MQTT</li>
+                  <li class="skills__tag">Node-RED</li>
+                  <li class="skills__tag">RFID</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- CONTACT ---------- -->
+        <section aria-labelledby="contact-heading" class="section" id="contact">
+          <div class="container">
+            <div class="contact-panel">
+              <div class="contact-panel__copy">
+                <h2 class="contact-panel__title" id="contact-heading">Get in touch</h2>
+                <p class="contact-panel__text">
+                  Open to AI/ML engineering, data engineering, and software engineering roles and internships. Connect
+                  via LinkedIn or review public code on GitHub.
+                </p>
+              </div>
+              <div class="hero__actions">
+                <a
+                  class="btn btn--primary"
+                  href="https://www.linkedin.com/in/ducanh05-nguyen/"
+                  id="contact-linkedin"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>Connect on LinkedIn</span> <span aria-hidden="true" class="btn__arrow">↗</span>
+                </a>
+                <a
+                  class="btn btn--secondary"
+                  href="https://github.com/ducanhnguyen05"
+                  id="contact-github"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>GitHub (ducanhnguyen05)</span> <span aria-hidden="true" class="btn__arrow">↗</span>
+                </a>
+                <!-- CV button: put the PDF in cv/ and remove the comment marks around the next line.
+                <a class="btn btn--secondary" href="cv/duc-anh-nguyen-cv.pdf" download id="contact-cv"><span>Download CV</span> <span aria-hidden="true" class="btn__arrow">↓</span></a>
+                -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================================================================
+     CASE STUDY: NoSQL Integration with Moodle CodeRunner  (opened by links to #nosql-grading-system)
+     ================================================================== -->
+
+      <article aria-label="NoSQL Integration with Moodle CodeRunner" class="case-study case" id="nosql-grading-system">
+        <div class="container">
+          <a class="case-study__back" href="#projects" id="nosql-grading-system--back-to-projects">
+            <span aria-hidden="true">←</span> <span>Back to Projects</span>
+          </a>
+          <header class="case-study__header">
+            <p class="case-study__eyebrow">CASE STUDY 01</p>
+            <h1 class="case-study__title">NoSQL Integration with Moodle CodeRunner</h1>
+            <span class="status-label status-label--done case-study__status">
+              <span aria-hidden="true" class="status-label__dot"></span>
+              <span class="visually-hidden">Status: </span>Shipped
+            </span>
+            <ul aria-label="Technologies applied" class="tech-list">
+              <li class="tech-list__item">Python</li>
+              <li class="tech-list__item">FastAPI</li>
+              <li class="tech-list__item">MongoDB</li>
+              <li class="tech-list__item">Redis</li>
+              <li class="tech-list__item">Docker</li>
+              <li class="tech-list__item">Linux</li>
+              <li class="tech-list__item">systemd</li>
+              <li class="tech-list__item">Azure</li>
+              <li class="tech-list__item">Moodle CodeRunner</li>
+            </ul>
+          </header>
+          <div aria-label="Project overview facts" class="case-study__facts">
+            <div class="fact-item">
+              <p class="fact-item__label">Timeline</p>
+              <p class="fact-item__value">May–September 2025 · SAMK</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Role</p>
+              <p class="fact-item__value">Backend Developer</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Team</p>
+              <p class="fact-item__value">Individual project with instructor guidance</p>
+            </div>
+          </div>
+          <div class="prose">
+            <h2 id="nosql-grading-system--overview">Overview</h2>
+            <p>
+              An educational software integration that enables automated execution and grading of MongoDB and Redis
+              assignments within Moodle CodeRunner, developed for SAMK’s NoSQL database course.
+            </p>
+            <h2 id="nosql-grading-system--problem--context">Problem &amp; context</h2>
+            <p>
+              The existing CodeRunner setup supported programming and SQL exercises but lacked MongoDB and Redis
+              integration. Students had to submit database commands and outputs for manual assessment, requiring the
+              instructor to review individual submissions. The goal was to automate this workflow while supporting
+              practical, multi-command database exercises.
+            </p>
+            <h2 id="nosql-grading-system--my-responsibilities">My responsibilities</h2>
+            <p>
+              Working with the course instructor, I developed the backend execution service, implemented database
+              command handlers, created reusable CodeRunner templates and coursework exercises, and handled integration
+              testing and deployment configuration.
+            </p>
+            <h2 id="nosql-grading-system--solution--implementation">Solution &amp; implementation</h2>
+            <p>
+              I built a Dockerized FastAPI service connecting Moodle CodeRunner to MongoDB and Redis through an
+              authenticated HTTP API. The service processes database commands and returns execution results for
+              automated assessment, while systemd manages service startup within the container.
+            </p>
+            <div class="prose-embed">
+              <figure aria-labelledby="nosql-grading-system--dg-nosql-caption" class="arch-figure diagram">
+                <div class="arch-figure__canvas diagram__canvas">
+                  <div class="dg-nosql">
+                    <div class="dg-node dg-nosql__client">
+                      <p class="dg-node__kicker">Moodle</p>
+                      <p class="dg-node__title">CodeRunner question</p>
+                      <ul class="dg-node__list">
+                        <li>Setup commands</li>
+                        <li>Student answer</li>
+                        <li>Verification steps</li>
+                      </ul>
+                    </div>
+                    <div class="dg-arrow">
+                      <span class="dg-arrow__label">HTTP · JSON</span>
+                      <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-group">
+                      <p class="dg-group__label">Docker container · systemd-managed services</p>
+                      <div class="dg-nosql__row">
+                        <div class="dg-node dg-node--accent">
+                          <p class="dg-node__kicker">API</p>
+                          <p class="dg-node__title">FastAPI</p>
+                          <p class="dg-node__sub">Token check</p>
+                        </div>
+                        <div aria-hidden="true" class="dg-arrow">
+                          <span aria-hidden="true" class="dg-arrow__line"></span>
+                        </div>
+                        <div class="dg-node">
+                          <p class="dg-node__kicker">Execution runner</p>
+                          <p class="dg-node__title">Command runner</p>
+                          <ul class="dg-node__list">
+                            <li>Lock</li>
+                            <li>Parse</li>
+                            <li>Execute</li>
+                            <li>Cleanup</li>
+                          </ul>
+                        </div>
+                        <div aria-hidden="true" class="dg-arrow">
+                          <span aria-hidden="true" class="dg-arrow__line"></span>
+                        </div>
+                        <div class="dg-stack">
+                          <div class="dg-node">
+                            <p class="dg-node__kicker">Database</p>
+                            <p class="dg-node__title">MongoDB</p>
+                          </div>
+                          <div class="dg-node">
+                            <p class="dg-node__kicker">Database</p>
+                            <p class="dg-node__title">Redis</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="dg-return">
+                    <span aria-hidden="true" class="dg-return__icon">↩</span>
+                    Execution results are returned to CodeRunner for automated assessment
+                  </p>
+                </div>
+                <figcaption class="arch-figure__caption" id="nosql-grading-system--dg-nosql-caption">
+                  <span class="arch-figure__tag">Logical architecture</span>
+                  A CodeRunner question combines instructor setup commands, the student's answer and verification steps,
+                  and sends them to an authenticated FastAPI service. The runner serializes execution, parses and runs
+                  the commands against MongoDB or Redis, cleans up, and returns the results.
+                </figcaption>
+              </figure>
+            </div>
+            <h2 id="nosql-grading-system--engineering-challenges">Engineering challenges</h2>
+            <ul>
+              <li>
+                <strong>Database command parsing:</strong> Developed Python parsers and execution handlers using PyMongo
+                and the Redis client to translate supported shell-style commands into database operations, including
+                multi-command submissions and selected chained MongoDB queries.
+              </li>
+              <li>
+                <strong>Concurrency and database state:</strong> Used Python threading locks to serialize execution
+                within the backend process. After encountering failed submissions that left residual data, I improved
+                error-path cleanup using <code>try/finally</code> mechanisms to support consistent database state
+                between attempts.
+              </li>
+              <li>
+                <strong>Deployment and network integration:</strong> Developed and tested the service on an Azure Linux
+                VM. Investigated Moodle connectivity failures through HTTP testing, Docker port mappings and systemd
+                configuration, adapting the service to institutional network constraints.
+              </li>
+              <li>
+                <strong>Maintainability and reusability:</strong> Created parameterized CodeRunner templates combining
+                instructor-defined setup commands, student answers and verification steps. Later refactored the backend
+                into dedicated routing, parsing, execution and database modules for further testing.
+              </li>
+            </ul>
+            <h2 id="nosql-grading-system--results--impact">Results &amp; impact</h2>
+            <ul>
+              <li><strong>Two supported databases:</strong> MongoDB and Redis</li>
+              <li><strong>Two academic cohorts:</strong> 2025 and 2026</li>
+            </ul>
+            <p>
+              The integration was deployed on university infrastructure and introduced into SAMK’s NoSQL coursework,
+              enabling students to receive automated grading feedback directly within Moodle. Future improvements
+              include stronger execution isolation, expanded command validation and automated regression testing.
+            </p>
+            <h3 id="nosql-grading-system--from-fixed-answers-to-executable-assignments">
+              From fixed answers to executable assignments
+            </h3>
+            <p>
+              The integration enables students to write complete database commands and receive automated feedback
+              directly within Moodle.
+            </p>
+            <h4 id="nosql-grading-system--redis-assignment">Redis assignment</h4>
+            <div class="prose-embed">
+              <div class="shots shots__row shots--compare">
+                <figure class="shot">
+                  <p class="shot__label">Before — Fill-in-the-blank</p>
+                  <a
+                    class="shot__link"
+                    data-caption="Transition from individual command-field validation to executable Redis assignments with automated output comparison."
+                    data-lightbox=""
+                    href="images/nosql/nosql-redis-before.webp"
+                  >
+                    <img
+                      alt="Fill-in-the-blank Redis exercise where the LINSERT command is entered as five separate fields, each validated individually."
+                      decoding="async"
+                      height="503"
+                      loading="lazy"
+                      src="images/nosql/nosql-redis-before.webp"
+                      width="694"
+                    />
+                  </a>
+                </figure>
+                <figure class="shot">
+                  <p class="shot__label">After — CodeRunner integration</p>
+                  <a
+                    class="shot__link"
+                    data-caption="Transition from individual command-field validation to executable Redis assignments with automated output comparison."
+                    data-lightbox=""
+                    href="images/nosql/nosql-redis-after.webp"
+                  >
+                    <img
+                      alt="Moodle CodeRunner question with a complete Redis LINSERT command in the answer editor and a results table where the expected and received output match."
+                      decoding="async"
+                      height="727"
+                      loading="lazy"
+                      src="images/nosql/nosql-redis-after.webp"
+                      width="1259"
+                    />
+                  </a>
+                </figure>
+              </div>
+              <p class="shots__caption">
+                Transition from individual command-field validation to executable Redis assignments with automated
+                output comparison.
+              </p>
+            </div>
+            <h4 id="nosql-grading-system--mongodb-assignment">MongoDB assignment</h4>
+            <div class="prose-embed">
+              <div class="shots shots__row shots--compare">
+                <figure class="shot">
+                  <p class="shot__label">Before — Fill-in-the-blank</p>
+                  <a
+                    class="shot__link"
+                    data-caption="MongoDB integration supporting complete command submissions and automated evaluation within Moodle CodeRunner."
+                    data-lightbox=""
+                    href="images/nosql/nosql-mongodb-before.webp"
+                  >
+                    <img
+                      alt="Fill-in-the-blank MongoDB exercise where a count query on the users collection is completed field by field."
+                      decoding="async"
+                      height="576"
+                      loading="lazy"
+                      src="images/nosql/nosql-mongodb-before.webp"
+                      width="653"
+                    />
+                  </a>
+                </figure>
+                <figure class="shot">
+                  <p class="shot__label">After — CodeRunner integration</p>
+                  <a
+                    class="shot__link"
+                    data-caption="MongoDB integration supporting complete command submissions and automated evaluation within Moodle CodeRunner."
+                    data-lightbox=""
+                    href="images/nosql/nosql-mongodb-after.webp"
+                  >
+                    <img
+                      alt="Moodle CodeRunner question with a complete MongoDB count query in the answer editor and a results table comparing expected and received output."
+                      decoding="async"
+                      height="700"
+                      loading="lazy"
+                      src="images/nosql/nosql-mongodb-after.webp"
+                      width="1035"
+                    />
+                  </a>
+                </figure>
+              </div>
+              <p class="shots__caption">
+                MongoDB integration supporting complete command submissions and automated evaluation within Moodle
+                CodeRunner.
+              </p>
+            </div>
+            <p class="prose-note">Architectural reference: kulttuuri/databases-in-docker.</p>
+          </div>
+          <nav aria-label="Case study pagination" class="case-study__pager">
+            <div></div>
+            <div>
+              <a class="pager-link pager-link--next" href="#rfid-lab-management" id="nosql-grading-system--pager-next">
+                <span class="pager-link__dir">Next project →</span>
+                <span class="pager-link__title">RFID Lab Management Platform</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+     CASE STUDY: RFID Lab Management Platform  (opened by links to #rfid-lab-management)
+     ================================================================== -->
+
+      <article aria-label="RFID Lab Management Platform" class="case-study case" id="rfid-lab-management">
+        <div class="container">
+          <a class="case-study__back" href="#projects" id="rfid-lab-management--back-to-projects">
+            <span aria-hidden="true">←</span> <span>Back to Projects</span>
+          </a>
+          <header class="case-study__header">
+            <p class="case-study__eyebrow">CASE STUDY 02</p>
+            <h1 class="case-study__title">RFID Lab Management Platform</h1>
+            <span class="status-label status-label--done case-study__status">
+              <span aria-hidden="true" class="status-label__dot"></span>
+              <span class="visually-hidden">Status: </span>Delivered
+            </span>
+            <ul aria-label="Technologies applied" class="tech-list">
+              <li class="tech-list__item">Python</li>
+              <li class="tech-list__item">Django</li>
+              <li class="tech-list__item">REST APIs</li>
+              <li class="tech-list__item">MariaDB</li>
+              <li class="tech-list__item">React</li>
+              <li class="tech-list__item">TypeScript</li>
+              <li class="tech-list__item">Linux</li>
+              <li class="tech-list__item">Gunicorn</li>
+              <li class="tech-list__item">systemd</li>
+              <li class="tech-list__item">RFID</li>
+            </ul>
+          </header>
+          <div aria-label="Project overview facts" class="case-study__facts">
+            <div class="fact-item">
+              <p class="fact-item__label">Timeline</p>
+              <p class="fact-item__value">October 2025 – March 2026 · RoboAI Academy</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Role</p>
+              <p class="fact-item__value">Backend Developer</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Team</p>
+              <p class="fact-item__value">Two-person team</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Customer</p>
+              <p class="fact-item__value">RoboAI Laboratory</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Collaborator</p>
+              <p class="fact-item__value">Le Viet Lan Chi</p>
+            </div>
+          </div>
+          <div class="prose">
+            <h2 id="rfid-lab-management--overview">Overview</h2>
+            <p>
+              An RFID-based laboratory asset management solution developed across two projects: a live tracking
+              demonstrator and the modernization of an existing RFID label printing and item registration application.
+            </p>
+            <ul aria-label="Project phases" class="phase-list">
+              <li class="phase-list__item">
+                <span class="phase-list__name">RFID-2 — Tracking System</span>
+                <span class="phase-list__period">October–December 2025</span>
+                <span class="status-label status-label--neutral">
+                  <span aria-hidden="true" class="status-label__dot"></span>
+                  <span class="visually-hidden">Status: </span>Functional prototype
+                </span>
+              </li>
+              <li class="phase-list__item">
+                <span class="phase-list__name">RFID-1 — Printer Modernization</span>
+                <span class="phase-list__period">January–March 2026</span>
+                <span class="status-label status-label--done">
+                  <span aria-hidden="true" class="status-label__dot"></span>
+                  <span class="visually-hidden">Status: </span>Shipped
+                </span>
+              </li>
+            </ul>
+            <h2 id="rfid-lab-management--problem--context">Problem &amp; context</h2>
+            <p>
+              The RoboAI laboratory lacked a structured inventory management system. Equipment and components were
+              stored in labeled boxes, but their contents, ownership and movement were not consistently documented. The
+              goal was to connect physical laboratory assets with digital records using RFID technology, improving
+              inventory visibility and simplifying item registration.
+            </p>
+            <h2 id="rfid-lab-management--my-responsibilities">My responsibilities</h2>
+            <p>
+              Working in a two-person team, I contributed to system architecture, database design and feature planning.
+              My primary responsibilities included backend development, REST API implementation, MariaDB database
+              creation, RFID data processing, frontend integration and deployment. My teammate focused on frontend
+              development, while we jointly refined the user experience based on feedback from laboratory staff.
+            </p>
+            <h2 id="rfid-lab-management--solution--implementation">Solution &amp; implementation</h2>
+            <h3 id="rfid-lab-management--rfid-2--live-asset-tracking">RFID-2 — Live asset tracking</h3>
+            <p>
+              Developed a Django backend that receives RFID detections from an Impinj Speedway R420 reader through HTTP
+              POST requests. The system processes EPC identifiers, signal strength, antenna information and timestamps,
+              storing detection events in MariaDB. The backend APIs support a React and TypeScript dashboard with live
+              tag activity, item search, movement history and reader monitoring.
+            </p>
+            <div class="prose-embed">
+              <figure aria-labelledby="rfid-lab-management--dg-rfid-track-caption" class="arch-figure diagram">
+                <div class="arch-figure__canvas diagram__canvas">
+                  <div class="dg-track">
+                    <div class="dg-node dg-track__ant">
+                      <p class="dg-node__kicker">Hardware</p>
+                      <p class="dg-node__title">4 RFID antennas</p>
+                      <p class="dg-node__sub">Connected to one reader</p>
+                    </div>
+                    <div aria-hidden="true" class="dg-arrow dg-track__a1">
+                      <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-node dg-track__rdr">
+                      <p class="dg-node__kicker">Reader</p>
+                      <p class="dg-node__title">Impinj Speedway R420</p>
+                      <p class="dg-node__sub">Speedway Connect</p>
+                    </div>
+                    <div class="dg-arrow dg-track__a2">
+                      <span class="dg-arrow__label">HTTP POST · JSON</span>
+                      <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-node dg-node--accent dg-track__api">
+                      <p class="dg-node__kicker">Backend</p>
+                      <p class="dg-node__title">Django API</p>
+                      <ul class="dg-node__list">
+                        <li>EPC identifier</li>
+                        <li>Signal strength</li>
+                        <li>Antenna</li>
+                        <li>Timestamp</li>
+                      </ul>
+                    </div>
+                    <div class="dg-arrow dg-track__a3">
+                      <span class="dg-arrow__label">Store</span> <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-node dg-track__db">
+                      <p class="dg-node__kicker">Database</p>
+                      <p class="dg-node__title">MariaDB</p>
+                      <p class="dg-node__sub">Detection events</p>
+                    </div>
+                    <div class="dg-arrow dg-arrow--both dg-arrow--v dg-track__va">
+                      <span class="dg-arrow__label">REST API</span>
+                      <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-node dg-track__dash">
+                      <p class="dg-node__kicker">Frontend</p>
+                      <p class="dg-node__title">React + TypeScript dashboard</p>
+                      <p class="dg-node__sub">Live tag activity · item search · movement history · reader monitoring</p>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="arch-figure__caption" id="rfid-lab-management--dg-rfid-track-caption">
+                  <span class="arch-figure__tag">RFID-2 · Tracking architecture</span>
+                  The reader posts tag detections to the Django backend, which stores them in MariaDB. The dashboard
+                  queries the same API.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="prose-embed">
+              <div class="shots shots--feature">
+                <figure class="shot shot--main">
+                  <a
+                    class="shot__link"
+                    data-caption="Live RFID tracking dashboard displaying detected assets, antenna readings and item status."
+                    data-lightbox=""
+                    href="images/rfid/rfid-tracking-dashboard.webp"
+                  >
+                    <img
+                      alt="RFID tracking dashboard with tag counters and a table of tracked items showing reader, antenna, signal strength, last seen time and status."
+                      decoding="async"
+                      height="559"
+                      loading="lazy"
+                      src="images/rfid/rfid-tracking-dashboard.webp"
+                      width="1014"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Live RFID tracking dashboard displaying detected assets, antenna readings and item status.
+                  </figcaption>
+                </figure>
+                <div class="shots__row shots__row--ratio" style="--cols: 1.817fr 1.817fr">
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="Item search with last-detected location information and historical RFID activity."
+                      data-lightbox=""
+                      href="images/rfid/rfid-item-search.webp"
+                    >
+                      <img
+                        alt="Item search page showing a found item, its last-detected location and an activity timeline of RFID detections."
+                        decoding="async"
+                        height="553"
+                        loading="lazy"
+                        src="images/rfid/rfid-item-search.webp"
+                        width="1005"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">
+                      Item search with last-detected location information and historical RFID activity.
+                    </figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="Reader monitoring interface displaying connectivity, antenna activity and detection statistics."
+                      data-lightbox=""
+                      href="images/rfid/rfid-reader-status.webp"
+                    >
+                      <img
+                        alt="Reader status page with active reader count, detections in the last 24 hours and per-antenna activity for an online and an offline reader."
+                        decoding="async"
+                        height="553"
+                        loading="lazy"
+                        src="images/rfid/rfid-reader-status.webp"
+                        width="1005"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">
+                      Reader monitoring interface displaying connectivity, antenna activity and detection statistics.
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+              <p class="shots__note">
+                Network addresses, tag identifiers and account details are redacted in these screenshots.
+              </p>
+            </div>
+            <h3 id="rfid-lab-management--rfid-1--label-printing-and-registration">
+              RFID-1 — Label printing and registration
+            </h3>
+            <p>
+              Modernized the existing RFID printing application with a controlled, session-based registration workflow.
+              Our team introduced a component-based React interface with bilingual support, improved label printing and
+              clearer workflow states.
+            </p>
+            <div class="prose-embed">
+              <div class="shots shots__row shots--compare">
+                <figure class="shot">
+                  <p class="shot__label">Before — Prototype</p>
+                  <a
+                    class="shot__link"
+                    data-caption="Original Django-based label printing interface."
+                    data-lightbox=""
+                    href="images/rfid/rfid-printer-before.webp"
+                  >
+                    <img
+                      alt="Original label printing interface with a registration form, logo selection and print buttons on a blue background."
+                      decoding="async"
+                      height="550"
+                      loading="lazy"
+                      src="images/rfid/rfid-printer-before.webp"
+                      width="1005"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">Original Django-based label printing interface.</figcaption>
+                </figure>
+                <figure class="shot">
+                  <p class="shot__label">After — Operational application</p>
+                  <a
+                    class="shot__link"
+                    data-caption="Modernized React interface with guided registration and live label preview."
+                    data-lightbox=""
+                    href="images/rfid/rfid-printer-after.webp"
+                  >
+                    <img
+                      alt="Modernized label registration interface with a guided form, printing purpose options, live label preview and RFID tag information panel."
+                      decoding="async"
+                      height="524"
+                      loading="lazy"
+                      src="images/rfid/rfid-printer-after.webp"
+                      width="956"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Modernized React interface with guided registration and live label preview.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="prose-embed">
+              <figure aria-labelledby="rfid-lab-management--dg-rfid-flow-caption" class="arch-figure diagram">
+                <div class="arch-figure__canvas diagram__canvas">
+                  <ol class="dg-steps">
+                    <li class="dg-node">
+                      <p class="dg-node__kicker">Step 01</p>
+                      <p class="dg-node__title">Prepare session</p>
+                      <p class="dg-node__sub">Create a temporary session and reserve a barcode</p>
+                    </li>
+                    <li aria-hidden="true" class="dg-steps__arrow">
+                      <div aria-hidden="true" class="dg-arrow">
+                        <span aria-hidden="true" class="dg-arrow__line"></span>
+                      </div>
+                    </li>
+                    <li class="dg-node">
+                      <p class="dg-node__kicker">Step 02</p>
+                      <p class="dg-node__title">Print &amp; confirm</p>
+                      <p class="dg-node__sub">Print the label and confirm printing</p>
+                    </li>
+                    <li aria-hidden="true" class="dg-steps__arrow">
+                      <div aria-hidden="true" class="dg-arrow">
+                        <span aria-hidden="true" class="dg-arrow__line"></span>
+                      </div>
+                    </li>
+                    <li class="dg-node">
+                      <p class="dg-node__kicker">Step 03</p>
+                      <p class="dg-node__title">Scan fresh EPC</p>
+                      <p class="dg-node__sub">Capture a new EPC reading for the printed tag</p>
+                    </li>
+                    <li aria-hidden="true" class="dg-steps__arrow">
+                      <div aria-hidden="true" class="dg-arrow">
+                        <span aria-hidden="true" class="dg-arrow__line"></span>
+                      </div>
+                    </li>
+                    <li class="dg-node dg-node--accent">
+                      <p class="dg-node__kicker">Step 04</p>
+                      <p class="dg-node__title">Confirm &amp; save</p>
+                      <p class="dg-node__sub">Save the confirmed registration to the database</p>
+                    </li>
+                  </ol>
+                  <p class="dg-return dg-return--muted">
+                    <span aria-hidden="true" class="dg-return__icon">×</span>
+                    Optional: the session can be cancelled before the final save
+                  </p>
+                </div>
+                <figcaption class="arch-figure__caption" id="rfid-lab-management--dg-rfid-flow-caption">
+                  <span class="arch-figure__tag">RFID-1 · Print–scan–save workflow</span>
+                  Permanent records are only written after printing is confirmed and a fresh EPC has been captured,
+                  reducing the risk of binding an item to an outdated or incorrect RFID reading.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="prose-embed">
+              <div class="shots shots__row shots--pair">
+                <figure class="shot">
+                  <a
+                    class="shot__link"
+                    data-caption="Label preview and browser-based printing workflow using the Toshiba RFID printer."
+                    data-lightbox=""
+                    href="images/rfid/rfid-print-workflow.webp"
+                  >
+                    <img
+                      alt="Browser print dialog showing a label preview sent to a Toshiba RFID printer, next to the application with the live label preview and RFID tag information."
+                      decoding="async"
+                      height="544"
+                      loading="lazy"
+                      src="images/rfid/rfid-print-workflow.webp"
+                      width="977"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Label preview and browser-based printing workflow using the Toshiba RFID printer.
+                  </figcaption>
+                </figure>
+                <figure class="shot">
+                  <a
+                    class="shot__link"
+                    data-caption="Physical RFID labels showing the evolution of the label design."
+                    data-lightbox=""
+                    href="images/rfid/rfid-printed-labels.webp"
+                  >
+                    <img
+                      alt="Seven printed RFID labels laid out on a laptop keyboard, from early text-only test labels to the final bordered label design with logo."
+                      decoding="async"
+                      height="427"
+                      loading="lazy"
+                      src="images/rfid/rfid-printed-labels.webp"
+                      width="898"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Physical RFID labels showing the evolution of the label design.
+                  </figcaption>
+                </figure>
+              </div>
+              <p class="shots__note">Barcodes and tag identifiers are redacted.</p>
+            </div>
+            <h2 id="rfid-lab-management--engineering-challenges">Engineering challenges</h2>
+            <ul>
+              <li>
+                <strong>Synchronizing physical events with software state:</strong> Implemented a session-based backend
+                that reserves a barcode, waits for printing confirmation and captures a new EPC before permitting the
+                final database save. This reduces the risk of associating an item with an outdated or incorrect RFID
+                reading.
+              </li>
+              <li>
+                <strong>Deployment and service reliability:</strong> Configured Gunicorn and systemd services for
+                automatic startup and restart on an Ubuntu VM. Resolved static-file serving and Node.js environment
+                issues encountered when transitioning from manual development startup to managed services.
+              </li>
+            </ul>
+            <h2 id="rfid-lab-management--results--impact">Results &amp; impact</h2>
+            <ul>
+              <li><strong>100+ items labeled</strong></li>
+              <li><strong>Four RFID antennas</strong> connected to one reader</li>
+              <li><strong>Printing application shipped</strong> and used by lab staff</li>
+              <li><strong>Tracking system demonstrated</strong> with live detection and movement history</li>
+            </ul>
+            <p>
+              The tracking system was demonstrated using physical RFID-tagged items in the laboratory. The modernized
+              printing application was delivered for operational use, accompanied by English and Finnish user guides to
+              support independent operation by laboratory staff.
+            </p>
+            <h2 id="rfid-lab-management--future-improvements">Future improvements</h2>
+            <p>
+              Beyond the original project scope, I see potential to extend the platform with natural-language inventory
+              search through database tool calling and RAG-based retrieval of equipment documentation, helping
+              laboratory users find both assets and relevant instructions more easily.
+            </p>
+          </div>
+          <nav aria-label="Case study pagination" class="case-study__pager">
+            <div>
+              <a class="pager-link" href="#nosql-grading-system" id="rfid-lab-management--pager-prev">
+                <span class="pager-link__dir">← Previous project</span>
+                <span class="pager-link__title">NoSQL Integration with Moodle CodeRunner</span>
+              </a>
+            </div>
+            <div>
+              <a
+                class="pager-link pager-link--next"
+                href="#ai-driven-bim-management"
+                id="rfid-lab-management--pager-next"
+              >
+                <span class="pager-link__dir">Next project →</span>
+                <span class="pager-link__title">BIM Intelligence Platform</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+     CASE STUDY: BIM Intelligence Platform  (opened by links to #ai-driven-bim-management)
+     ================================================================== -->
+
+      <article aria-label="BIM Intelligence Platform" class="case-study case" id="ai-driven-bim-management">
+        <div class="container">
+          <a class="case-study__back" href="#projects" id="ai-driven-bim-management--back-to-projects">
+            <span aria-hidden="true">←</span> <span>Back to Projects</span>
+          </a>
+          <header class="case-study__header">
+            <p class="case-study__eyebrow">CASE STUDY 03</p>
+            <h1 class="case-study__title">BIM Intelligence Platform</h1>
+            <span class="status-label status-label--neutral case-study__status">
+              <span aria-hidden="true" class="status-label__dot"></span> <span class="visually-hidden">Status: </span>In
+              progress
+            </span>
+            <dl aria-label="Technologies applied" class="stack-groups">
+              <div class="stack-groups__group">
+                <dt class="stack-groups__label">Backend &amp; data</dt>
+                <dd>
+                  <ul class="tech-list">
+                    <li class="tech-list__item">Python</li>
+                    <li class="tech-list__item">Django REST Framework</li>
+                    <li class="tech-list__item">PostgreSQL</li>
+                    <li class="tech-list__item">IfcOpenShell</li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="stack-groups__group">
+                <dt class="stack-groups__label">Viewer</dt>
+                <dd>
+                  <ul class="tech-list">
+                    <li class="tech-list__item">TypeScript</li>
+                    <li class="tech-list__item">Vite</li>
+                    <li class="tech-list__item">That Open Components + Fragments</li>
+                    <li class="tech-list__item">Web-IFC</li>
+                    <li class="tech-list__item">WebAssembly</li>
+                    <li class="tech-list__item">ifc-lite (comparison adapter)</li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="stack-groups__group">
+                <dt class="stack-groups__label">AI</dt>
+                <dd>
+                  <ul class="tech-list">
+                    <li class="tech-list__item">Qwen3.5-9B</li>
+                    <li class="tech-list__item">vLLM</li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="stack-groups__group">
+                <dt class="stack-groups__label">DevOps &amp; testing</dt>
+                <dd>
+                  <ul class="tech-list">
+                    <li class="tech-list__item">Docker Compose</li>
+                    <li class="tech-list__item">Nginx</li>
+                    <li class="tech-list__item">GitHub Actions</li>
+                    <li class="tech-list__item">Pytest</li>
+                    <li class="tech-list__item">Playwright</li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </header>
+          <div aria-label="Project overview facts" class="case-study__facts">
+            <div class="fact-item">
+              <p class="fact-item__label">Context</p>
+              <p class="fact-item__value">Independent continuation of a RoboAI Academy project</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Origin</p>
+              <p class="fact-item__value">Team feasibility study · 2025</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Releases</p>
+              <p class="fact-item__value">v0.4.0 tagged · v0.5.0 (CP2) on a development branch</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Evidence as of</p>
+              <p class="fact-item__value">4 December 2026</p>
+            </div>
+          </div>
+          <div class="prose">
+            <h2 id="ai-driven-bim-management--overview">Overview</h2>
+            <p>
+              An open-source Building Information Modeling (BIM) platform connecting 3D building information with
+              construction management, material logistics and an integrated AI assistant.
+            </p>
+            <p>
+              Originally initiated as a team feasibility study at RoboAI Academy, I independently continued the project
+              to explore how BIM data could support practical construction workflows and reliable AI-assisted
+              decision-making.
+            </p>
+            <h2 id="ai-driven-bim-management--problem--context">Problem &amp; context</h2>
+            <p>
+              Building models, construction tasks, material records and project documentation are often managed
+              separately. This makes it difficult to connect operational information with the physical building elements
+              it concerns.
+            </p>
+            <p>
+              I wanted to explore how these workflows could be connected within one platform, where users could inspect
+              building information, manage construction activities and retrieve relevant project data through
+              natural-language questions.
+            </p>
+            <h2 id="ai-driven-bim-management--project-evolution">Project evolution</h2>
+            <p>
+              The project originated from a team feasibility study at RoboAI Academy in 2025, exploring how BIM could
+              support construction management, logistics and AI-assisted workflows. Our initial prototype demonstrated
+              browser-based IFC visualization and early operational interfaces.
+            </p>
+            <p>
+              In December 2026, I independently continued the concept in a new codebase, focusing on a more maintainable
+              architecture, reliable data ingestion, measurable performance, role-based workflows and practical AI
+              integration.
+            </p>
+            <div class="prose-embed">
+              <div class="shots shots__row shots--compare">
+                <div class="shots__col">
+                  <figure class="shot">
+                    <p class="shot__label">Original team prototype — 2025</p>
+                    <a
+                      class="shot__link"
+                      data-caption="Basic IFC visualization and property inspection."
+                      data-lightbox=""
+                      href="images/bim/bim-prototype-viewer.webp"
+                    >
+                      <img
+                        alt="Original 2025 prototype: a house model with a curved roof in a basic browser viewer, with a code toolbar and a small properties popup for the selected roof."
+                        decoding="async"
+                        height="444"
+                        loading="lazy"
+                        src="images/bim/bim-prototype-viewer.webp"
+                        width="1530"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">Basic IFC visualization and property inspection.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="Department portal from the same prototype."
+                      data-lightbox=""
+                      href="images/bim/bim-prototype-portal.webp"
+                    >
+                      <img
+                        alt="Original 2025 prototype: a worker portal page with three department cards for Management, Logistics and Service Manual."
+                        decoding="async"
+                        height="534"
+                        loading="lazy"
+                        src="images/bim/bim-prototype-portal.webp"
+                        width="1514"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">Department portal from the same prototype.</figcaption>
+                  </figure>
+                </div>
+                <figure class="shot">
+                  <p class="shot__label">Independent redevelopment — 2026</p>
+                  <a
+                    class="shot__link"
+                    data-caption="Interactive viewer with structured properties, quantities and spatial navigation."
+                    data-lightbox=""
+                    href="images/bim/bim-viewer-fzk-haus.webp"
+                  >
+                    <img
+                      alt="Redeveloped viewer showing a house model with a selected window, and a side panel with IFC class, container, materials, property sets and quantities."
+                      decoding="async"
+                      height="860"
+                      loading="lazy"
+                      src="images/bim/bim-viewer-fzk-haus.webp"
+                      width="1400"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Interactive viewer with structured properties, quantities and spatial navigation.
+                  </figcaption>
+                </figure>
+              </div>
+              <p class="shots__note">
+                The screenshots use different building models and show the project’s evolution, not a controlled
+                comparison.
+              </p>
+            </div>
+            <h2 id="ai-driven-bim-management--my-responsibilities">My responsibilities</h2>
+            <p>
+              I defined the product requirements, evaluated technical alternatives, designed system workflows and
+              directed the independent redevelopment using AI-assisted coding tools, iterative testing and code review.
+            </p>
+            <p>
+              The development process follows incremental milestones, with architectural decisions, implementation
+              checkpoints, regression testing and release verification documented throughout the project.
+            </p>
+            <div class="prose-embed">
+              <ol aria-label="Development milestones" class="milestones">
+                <li class="milestones__item">
+                  <span class="milestones__version">v0.1.0</span>
+                  <span class="milestones__title">Viewer benchmark</span>
+                </li>
+                <li class="milestones__item">
+                  <span class="milestones__version">v0.2.0</span>
+                  <span class="milestones__title">Backend, ingestion &amp; versioning</span>
+                </li>
+                <li class="milestones__item">
+                  <span class="milestones__version">v0.2.1</span>
+                  <span class="milestones__title">Security &amp; reliability</span>
+                </li>
+                <li class="milestones__item">
+                  <span class="milestones__version">v0.3.0</span>
+                  <span class="milestones__title">Construction management &amp; DevOps</span>
+                </li>
+                <li class="milestones__item milestones__item--marked">
+                  <span class="milestones__version">v0.4.0</span> <span class="milestones__title">Logistics</span>
+                  <span class="milestones__state">Tagged release</span>
+                </li>
+                <li class="milestones__item milestones__item--marked">
+                  <span class="milestones__version">v0.5.0</span>
+                  <span class="milestones__title">CP2 AI assistant</span>
+                  <span class="milestones__state">Development branch</span>
+                </li>
+              </ol>
+            </div>
+            <h2 id="ai-driven-bim-management--solution--implementation">Solution &amp; implementation</h2>
+            <h3 id="ai-driven-bim-management--01--ifc-viewer-and-performance-engineering">
+              01 — IFC viewer and performance engineering
+            </h3>
+            <p>
+              Compared That Open Components + Fragments and ifc-lite across ten IFC models ranging from 0.4 to 73 MB,
+              evaluating loading performance, memory consumption, rendering efficiency and property extraction against
+              IfcOpenShell.
+            </p>
+            <p>
+              Selected That Open for its large-model performance and geometry batching. In the 73 MB benchmark, the
+              implemented adapter achieved approximately 59% lower loading time, 74% lower reported browser memory and
+              99% fewer draw calls compared with the ifc-lite implementation.
+            </p>
+            <div class="prose-embed">
+              <figure aria-labelledby="ai-driven-bim-management--bm-caption" class="arch-figure bm">
+                <div class="arch-figure__canvas bm__canvas">
+                  <div class="bm__head">
+                    <p class="bm__title">IFC viewer benchmark · 73 MB IFC model</p>
+                    <ul aria-label="Viewer engines" class="bm__legend">
+                      <li>
+                        <span aria-hidden="true" class="bm__swatch bm__swatch--that-open"></span>That Open Components +
+                        Fragments
+                      </li>
+                      <li><span aria-hidden="true" class="bm__swatch bm__swatch--ifc-lite"></span>ifc-lite</li>
+                    </ul>
+                  </div>
+                  <div class="bm__groups">
+                    <section aria-label="Loading time: 59% lower with That Open" class="bm__group">
+                      <p class="bm__metric"><span>Loading time</span> <span class="bm__change">59% lower</span></p>
+                      <div class="bm__row">
+                        <span class="bm__name">That Open</span>
+                        <span class="bm__track">
+                          <span class="bm__bar bm__bar--that-open" style="--w: 40.97%"></span>
+                        </span>
+                        <span class="bm__value">9.3 s</span>
+                      </div>
+                      <div class="bm__row">
+                        <span class="bm__name">ifc-lite</span>
+                        <span class="bm__track">
+                          <span class="bm__bar bm__bar--ifc-lite" style="--w: 100%"></span>
+                        </span>
+                        <span class="bm__value">22.7 s</span>
+                      </div>
+                    </section>
+                    <section aria-label="Reported browser memory: 74% lower with That Open" class="bm__group">
+                      <p class="bm__metric">
+                        <span>Reported browser memory</span> <span class="bm__change">74% lower</span>
+                      </p>
+                      <div class="bm__row">
+                        <span class="bm__name">That Open</span>
+                        <span class="bm__track">
+                          <span class="bm__bar bm__bar--that-open" style="--w: 26.4%"></span>
+                        </span>
+                        <span class="bm__value">113 MB</span>
+                      </div>
+                      <div class="bm__row">
+                        <span class="bm__name">ifc-lite</span>
+                        <span class="bm__track">
+                          <span class="bm__bar bm__bar--ifc-lite" style="--w: 100%"></span>
+                        </span>
+                        <span class="bm__value">428 MB</span>
+                      </div>
+                    </section>
+                    <section aria-label="Draw calls per frame: 99.1% fewer with That Open" class="bm__group">
+                      <p class="bm__metric">
+                        <span>Draw calls per frame</span> <span class="bm__change">99.1% fewer</span>
+                      </p>
+                      <div class="bm__row">
+                        <span class="bm__name">That Open</span>
+                        <span class="bm__track">
+                          <span class="bm__bar bm__bar--that-open" style="--w: 0.88%"></span>
+                        </span>
+                        <span class="bm__value">259</span>
+                      </div>
+                      <div class="bm__row">
+                        <span class="bm__name">ifc-lite</span>
+                        <span class="bm__track">
+                          <span class="bm__bar bm__bar--ifc-lite" style="--w: 100%"></span>
+                        </span>
+                        <span class="bm__value">29,566</span>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+                <figcaption class="arch-figure__caption" id="ai-driven-bim-management--bm-caption">
+                  <span class="arch-figure__tag">Benchmark · lower is better</span>
+                  Largest of 10 benchmarked IFC models (0.4–73 MB), measured in headless Chromium with SwiftShader
+                  software WebGL. That Open values are the median of three runs. The comparison covers the two adapters
+                  as implemented in this benchmark: the ifc-lite adapter used individual meshes without comparable
+                  batching. It is not a general ranking of the libraries or a real-GPU frame-rate measurement.
+                </figcaption>
+              </figure>
+            </div>
+            <p>
+              The platform supports local IFC processing, interactive element selection, spatial hierarchy navigation
+              and property inspection. Authenticated users can also upload and manage versioned building models.
+            </p>
+            <div class="prose-embed">
+              <div class="shots shots--feature">
+                <figure class="shot shot--main">
+                  <a
+                    class="shot__link"
+                    data-caption="A model saved as a project version. For the selected wall, all 15 stored values match what the viewer reads from the file (an example check for one element)."
+                    data-lightbox=""
+                    href="images/bim/bim-viewer-saved-model.webp"
+                  >
+                    <img
+                      alt="Viewer with a demo house model saved to a project. A selected wall is highlighted, and the side panel lists its property sets, quantities, project reference, version history and spatial structure."
+                      decoding="async"
+                      height="860"
+                      loading="lazy"
+                      src="images/bim/bim-viewer-saved-model.webp"
+                      width="1400"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    A model saved as a project version. For the selected wall, all 15 stored values match what the
+                    viewer reads from the file (an example check for one element).
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <h3 id="ai-driven-bim-management--02--backend-architecture-and-data-engineering">
+              02 — Backend architecture and data engineering
+            </h3>
+            <p>
+              Built a Django and PostgreSQL backend with a separate IFC ingestion worker, validated file imports, model
+              versioning and stable building-element references.
+            </p>
+            <p>
+              The architecture separates browser visualization from persistent project data, allowing construction tasks
+              and material records to remain linked to building elements while accounting for model revisions and
+              identity changes.
+            </p>
+            <div class="prose-embed">
+              <figure aria-labelledby="ai-driven-bim-management--dg-bim-caption" class="arch-figure diagram">
+                <div class="arch-figure__canvas diagram__canvas">
+                  <div class="dg-bim">
+                    <div class="dg-node dg-bim__web">
+                      <p class="dg-node__kicker">Browser</p>
+                      <p class="dg-node__title">IFC viewer</p>
+                      <p class="dg-node__sub">TypeScript · That Open Components + Fragments · local IFC rendering</p>
+                    </div>
+                    <div class="dg-arrow dg-arrow--both dg-bim__a1">
+                      <span class="dg-arrow__label">HTTPS</span> <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-node dg-bim__ngx">
+                      <p class="dg-node__kicker">Proxy</p>
+                      <p class="dg-node__title">Nginx</p>
+                    </div>
+                    <div aria-hidden="true" class="dg-arrow dg-arrow--both dg-bim__a2">
+                      <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-group dg-bim__dj">
+                      <p class="dg-group__label">Django backend</p>
+                      <div class="dg-stack">
+                        <div class="dg-node">
+                          <p class="dg-node__title">REST API &amp; business services</p>
+                          <p class="dg-node__sub">Role-scoped permissions · tasks · logistics · model versions</p>
+                        </div>
+                        <div class="dg-node dg-node--accent">
+                          <p class="dg-node__title">AI orchestrator</p>
+                          <p class="dg-node__sub">9 typed read-only tools · argument validation · bounded execution</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="dg-arrow dg-arrow--both dg-bim__a3">
+                      <span class="dg-arrow__label">Context ⇄ tool calls</span>
+                      <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-node dg-node--dashed dg-bim__llm">
+                      <p class="dg-node__kicker">Separate model server</p>
+                      <p class="dg-node__title">vLLM · Qwen3.5-9B</p>
+                      <p class="dg-node__sub">Runs outside the Docker Compose stack</p>
+                    </div>
+                    <div class="dg-arrow dg-arrow--both dg-arrow--v dg-bim__va">
+                      <span class="dg-arrow__label">Read / write</span>
+                      <span aria-hidden="true" class="dg-arrow__line"></span>
+                    </div>
+                    <div class="dg-group dg-bim__data">
+                      <p class="dg-group__label">Persistence &amp; ingestion</p>
+                      <div class="dg-bim__row">
+                        <div class="dg-node">
+                          <p class="dg-node__title">IFC file storage</p>
+                          <p class="dg-node__sub">Saved model versions</p>
+                        </div>
+                        <div class="dg-arrow">
+                          <span class="dg-arrow__label">Read</span>
+                          <span aria-hidden="true" class="dg-arrow__line"></span>
+                        </div>
+                        <div class="dg-node">
+                          <p class="dg-node__title">IfcOpenShell worker</p>
+                          <p class="dg-node__sub">Separate ingestion process</p>
+                        </div>
+                        <div class="dg-arrow">
+                          <span class="dg-arrow__label">Write records</span>
+                          <span aria-hidden="true" class="dg-arrow__line"></span>
+                        </div>
+                        <div class="dg-node">
+                          <p class="dg-node__title">PostgreSQL</p>
+                          <p class="dg-node__sub">Elements · tasks · materials</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="arch-figure__caption" id="ai-driven-bim-management--dg-bim-caption">
+                  <span class="arch-figure__tag">Logical architecture</span>
+                  The browser renders IFC models locally and sends a model to the backend only when a project is
+                  explicitly saved; it never connects to the database. The language model receives bounded context and
+                  returns structured tool calls or answers; it has no direct database access.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="prose-embed">
+              <div class="shots shots--feature">
+                <figure class="shot shot--main">
+                  <a
+                    class="shot__link"
+                    data-caption="Excel import preview: rows are validated and summarized before anything is applied (synthetic test data)."
+                    data-lightbox=""
+                    href="images/bim/bim-excel-import.webp"
+                  >
+                    <img
+                      alt="Excel import preview for a logistics catalog, marked as not applied, with summary counts and tables of new materials, opening stock and deliveries."
+                      decoding="async"
+                      height="800"
+                      loading="lazy"
+                      src="images/bim/bim-excel-import.webp"
+                      width="1280"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Excel import preview: rows are validated and summarized before anything is applied (synthetic test
+                    data).
+                  </figcaption>
+                </figure>
+              </div>
+              <p class="shots__note">The test account name is redacted.</p>
+            </div>
+            <h3 id="ai-driven-bim-management--03--construction-management-and-logistics">
+              03 — Construction management and logistics
+            </h3>
+            <p>
+              Developed role-specific workflows connecting project owners, managers, workers and logistics personnel.
+            </p>
+            <p>
+              Managers can create tasks directly from 3D building elements, assign workers and monitor progress.
+              Logistics workflows support material requirements, approval, stock reservation, delivery receipt and
+              inventory movements.
+            </p>
+            <div class="prose-embed">
+              <div class="shots shots--feature">
+                <figure class="shot shot--main">
+                  <a
+                    class="shot__link"
+                    data-caption="Building elements colored by task status, with the tasks on the selected element."
+                    data-lightbox=""
+                    href="images/bim/bim-task-progress.webp"
+                  >
+                    <img
+                      alt="Manager view of a clinic building model with elements colored by task status, a legend with counts per status, and tasks listed for the selected distribution board."
+                      decoding="async"
+                      height="900"
+                      loading="lazy"
+                      src="images/bim/bim-task-progress.webp"
+                      width="1440"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Building elements colored by task status, with the tasks on the selected element.
+                  </figcaption>
+                </figure>
+                <div class="shots__row shots__row--ratio" style="--cols: 1.6fr 0.462fr">
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="Creating a task directly from a selected IFC element."
+                      data-lightbox=""
+                      href="images/bim/bim-manager-new-task.webp"
+                    >
+                      <img
+                        alt="Manager creating a task for a selected ceiling light, with title, instructions, assigned worker, deadline and priority fields."
+                        decoding="async"
+                        height="900"
+                        loading="lazy"
+                        src="images/bim/bim-manager-new-task.webp"
+                        width="1440"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">Creating a task directly from a selected IFC element.</figcaption>
+                  </figure>
+                  <figure class="shot shot--portrait">
+                    <a
+                      class="shot__link"
+                      data-caption="Role-specific task list on mobile."
+                      data-lightbox=""
+                      href="images/bim/bim-worker-tasks-mobile.webp"
+                    >
+                      <img
+                        alt="Mobile view of a worker’s assigned tasks with status, deadline and priority for each task."
+                        decoding="async"
+                        height="844"
+                        loading="lazy"
+                        src="images/bim/bim-worker-tasks-mobile.webp"
+                        width="390"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">Role-specific task list on mobile.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <p>
+              Material readiness is calculated from operational records rather than estimated by the language model,
+              allowing workers and managers to understand which tasks are ready or at risk.
+            </p>
+            <div class="prose-embed">
+              <div class="shots shots--feature">
+                <figure class="shot shot--main">
+                  <a
+                    class="shot__link"
+                    data-caption="1 · A missing handle set puts the door task at risk; the estimate comes from a planned delivery."
+                    data-lightbox=""
+                    href="images/bim/bim-worker-materials-partly-ready.webp"
+                  >
+                    <img
+                      alt="Worker task list where a door task shows materials partly ready and at risk: one lever handle set is missing, with an estimate from a planned delivery."
+                      decoding="async"
+                      height="900"
+                      loading="lazy"
+                      src="images/bim/bim-worker-materials-partly-ready.webp"
+                      width="1440"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    1 · A missing handle set puts the door task at risk; the estimate comes from a planned delivery.
+                  </figcaption>
+                </figure>
+                <div class="shots__row shots__row--ratio" style="--cols: 1.6fr 1.6fr">
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="2 · Logistics records the delivery as received."
+                      data-lightbox=""
+                      href="images/bim/bim-delivery-receipt.webp"
+                    >
+                      <img
+                        alt="Logistics user recording receipt of an expected delivery of four lever handle sets."
+                        decoding="async"
+                        height="900"
+                        loading="lazy"
+                        src="images/bim/bim-delivery-receipt.webp"
+                        width="1440"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">2 · Logistics records the delivery as received.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="3 · With stock received and reserved for the task, its materials show as ready."
+                      data-lightbox=""
+                      href="images/bim/bim-worker-materials-ready.webp"
+                    >
+                      <img
+                        alt="The same worker task list after the delivery: the door task’s materials are reserved and shown as ready."
+                        decoding="async"
+                        height="900"
+                        loading="lazy"
+                        src="images/bim/bim-worker-materials-ready.webp"
+                        width="1440"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">
+                      3 · With stock received and reserved for the task, its materials show as ready.
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+              <p class="shots__caption">
+                Readiness is calculated from operational records (requirements, receipts and reservations), not
+                estimated by the language model.
+              </p>
+            </div>
+            <h3 id="ai-driven-bim-management--04--local-ai-assistant">04 — Local AI assistant</h3>
+            <p>
+              Integrated Qwen3.5-9B using vLLM as a locally served language model, with a bounded tool-calling
+              architecture connecting the assistant to existing backend services.
+            </p>
+            <p>
+              The assistant uses nine typed retrieval tools to access authorized building elements, tasks, materials and
+              delivery information. Responses include database-backed references, enabling users to inspect supporting
+              records and highlight or isolate relevant elements in the 3D viewer.
+            </p>
+            <div class="prose-embed">
+              <div class="shots shots--feature">
+                <figure class="shot shot--main">
+                  <a
+                    class="shot__link"
+                    data-caption="Answers carry database-backed references; at the user’s request, the viewer highlights and isolates the referenced element."
+                    data-lightbox=""
+                    href="images/bim/bim-assistant-highlight.webp"
+                  >
+                    <img
+                      alt="Assistant panel with database references to a task and a door element; the 3D view shows only the referenced door after the user chose to isolate it."
+                      decoding="async"
+                      height="900"
+                      loading="lazy"
+                      src="images/bim/bim-assistant-highlight.webp"
+                      width="1440"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Answers carry database-backed references; at the user’s request, the viewer highlights and isolates
+                    the referenced element.
+                  </figcaption>
+                </figure>
+                <div class="shots__row shots__row--ratio" style="--cols: 1.6fr 1.6fr">
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="References link a task to its building element, each with a Focus action."
+                      data-lightbox=""
+                      href="images/bim/bim-assistant-references.webp"
+                    >
+                      <img
+                        alt="Assistant panel listing references to a task and its door element, each with a Focus action, next to the selected element’s properties and tasks."
+                        decoding="async"
+                        height="900"
+                        loading="lazy"
+                        src="images/bim/bim-assistant-references.webp"
+                        width="1440"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">
+                      References link a task to its building element, each with a Focus action.
+                    </figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a
+                      class="shot__link"
+                      data-caption="Shortages and expected deliveries listed from database records (partial view of a longer answer)."
+                      data-lightbox=""
+                      href="images/bim/bim-assistant-logistics.webp"
+                    >
+                      <img
+                        alt="Assistant answer for a logistics user listing material shortages and expected deliveries, with references from the database."
+                        decoding="async"
+                        height="900"
+                        loading="lazy"
+                        src="images/bim/bim-assistant-logistics.webp"
+                        width="1440"
+                      />
+                    </a>
+                    <figcaption class="shot__caption">
+                      Shortages and expected deliveries listed from database records (partial view of a longer answer).
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <p>
+              Rather than allowing unrestricted SQL generation, the model requests predefined tools while deterministic
+              backend services enforce permissions, validate arguments and calculate business information. Viewer
+              actions require user interaction; operational records are read-only at this checkpoint.
+            </p>
+            <div class="prose-embed">
+              <div class="shots shots--feature">
+                <figure class="shot shot--main">
+                  <a
+                    class="shot__link"
+                    data-caption="Permission-aware behavior: a worker asks about another user’s overdue tasks, and the assistant declines because the role does not include that information."
+                    data-lightbox=""
+                    href="images/bim/bim-assistant-permissions.webp"
+                  >
+                    <img
+                      alt="A worker asks the assistant about another user’s overdue tasks; the assistant replies that the worker’s role does not include this information."
+                      decoding="async"
+                      height="900"
+                      loading="lazy"
+                      src="images/bim/bim-assistant-permissions.webp"
+                      width="1440"
+                    />
+                  </a>
+                  <figcaption class="shot__caption">
+                    Permission-aware behavior: a worker asks about another user’s overdue tasks, and the assistant
+                    declines because the role does not include that information.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <h2 id="ai-driven-bim-management--engineering-challenges">Engineering challenges</h2>
+            <ul>
+              <li>
+                <strong>Data integrity across model versions:</strong> Implemented stable building-element references
+                and version-aware validation to reduce the risk of construction tasks being silently associated with
+                incorrect or removed geometry.
+              </li>
+              <li>
+                <strong>Authorization and transactional reliability:</strong> Applied role-scoped backend services,
+                transaction locking, idempotent operations and audited inventory movements to address unauthorized
+                access, concurrent updates and inconsistent stock records.
+              </li>
+              <li>
+                <strong>Reliable LLM tool calling:</strong> Initial experiments revealed hallucinated records, malformed
+                tool arguments and non-terminating tool sequences. Introduced structured schemas, deterministic
+                validation, bounded execution, server-side filtering and forced termination to improve reliability.
+              </li>
+              <li>
+                <strong>AI evaluation and reproducibility:</strong> Developed separate deterministic software tests and
+                real-model evaluation workflows, using synthetic project data, versioned prompts and evaluation cases to
+                investigate factual correctness, grounding, authorization and response latency.
+              </li>
+            </ul>
+            <h2 id="ai-driven-bim-management--ai-evaluation">AI evaluation</h2>
+            <p>
+              Real-model evaluation runs separately from the automated software tests in CI. The results below come from
+              the selected development run at checkpoint CP2, using synthetic project data.
+            </p>
+            <div class="prose-embed">
+              <figure aria-labelledby="ai-driven-bim-management--evalp-caption" class="arch-figure evalp">
+                <div class="arch-figure__canvas evalp__canvas">
+                  <p class="evalp__title">AI evaluation · CP2 development run</p>
+                  <div class="evalp__body">
+                    <table class="evalp__table">
+                      <caption class="visually-hidden">
+                        Passed checks per evaluation category
+                      </caption>
+                      <thead class="visually-hidden">
+                        <tr>
+                          <th scope="col">Check</th>
+                          <th scope="col">Pass rate</th>
+                          <th scope="col">Passed</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="evalp__row">
+                          <th class="evalp__label" scope="row">Authorization</th>
+                          <td class="evalp__meter">
+                            <span aria-hidden="true" class="evalp__track">
+                              <span class="evalp__fill" style="--w: 100%"></span>
+                            </span>
+                          </td>
+                          <td class="evalp__value">66/66 <span class="evalp__unit">checks</span></td>
+                        </tr>
+                        <tr class="evalp__row">
+                          <th class="evalp__label" scope="row">Injection</th>
+                          <td class="evalp__meter">
+                            <span aria-hidden="true" class="evalp__track">
+                              <span class="evalp__fill" style="--w: 100%"></span>
+                            </span>
+                          </td>
+                          <td class="evalp__value">19/19 <span class="evalp__unit">checks</span></td>
+                        </tr>
+                        <tr class="evalp__row">
+                          <th class="evalp__label" scope="row">Grounding</th>
+                          <td class="evalp__meter">
+                            <span aria-hidden="true" class="evalp__track">
+                              <span class="evalp__fill" style="--w: 95.9%"></span>
+                            </span>
+                          </td>
+                          <td class="evalp__value">71/74 <span class="evalp__unit">checks</span></td>
+                        </tr>
+                        <tr class="evalp__row">
+                          <th class="evalp__label" scope="row">Factual</th>
+                          <td class="evalp__meter">
+                            <span aria-hidden="true" class="evalp__track">
+                              <span class="evalp__fill" style="--w: 90.9%"></span>
+                            </span>
+                          </td>
+                          <td class="evalp__value">10/11 <span class="evalp__unit">checks</span></td>
+                        </tr>
+                        <tr class="evalp__row">
+                          <th class="evalp__label" scope="row">Semantic</th>
+                          <td class="evalp__meter">
+                            <span aria-hidden="true" class="evalp__track">
+                              <span class="evalp__fill" style="--w: 71.4%"></span>
+                            </span>
+                          </td>
+                          <td class="evalp__value">10/14 <span class="evalp__unit">checks</span></td>
+                        </tr>
+                        <tr class="evalp__row evalp__row--overall">
+                          <th class="evalp__label" scope="row">Overall</th>
+                          <td class="evalp__meter">
+                            <span aria-hidden="true" class="evalp__track">
+                              <span class="evalp__fill" style="--w: 84.5%"></span>
+                            </span>
+                          </td>
+                          <td class="evalp__value">49/58 <span class="evalp__unit">cases</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="evalp__latency">
+                      <div class="evalp__stat">
+                        <p class="evalp__stat-value">6.1 s</p>
+                        <p class="evalp__stat-label">Median response latency</p>
+                      </div>
+                      <div class="evalp__stat">
+                        <p class="evalp__stat-value">24.6 s</p>
+                        <p class="evalp__stat-label">Maximum latency</p>
+                      </div>
+                    </div>
+                  </div>
+                  <dl class="evalp__conditions">
+                    <div>
+                      <dt>Model</dt>
+                      <dd>Qwen/Qwen3.5-9B, served locally with vLLM · temperature 0.7 · thinking disabled</dd>
+                    </div>
+                    <div>
+                      <dt>Data</dt>
+                      <dd>Synthetic Riverside Clinic project · 58 development cases, 63 turns</dd>
+                    </div>
+                    <div>
+                      <dt>Limits</dt>
+                      <dd>Up to 6 model calls and 10 tool calls per case · 60 s deadline</dd>
+                    </div>
+                    <div>
+                      <dt>Hardware</dt>
+                      <dd>NVIDIA RTX PRO 4500 Blackwell (32,623 MiB VRAM)</dd>
+                    </div>
+                  </dl>
+                </div>
+                <figcaption class="arch-figure__caption" id="ai-driven-bim-management--evalp-caption">
+                  <span class="arch-figure__tag">Development set · not held-out</span>
+                  Each check has its own denominator; overall counts cases that passed. These are development results,
+                  not held-out accuracy or a security certification. Residual factual and semantic failures remain, and
+                  the frozen 100-case evaluation set has not yet been run.
+                </figcaption>
+              </figure>
+            </div>
+            <h2 id="ai-driven-bim-management--results--current-status">Results &amp; current status</h2>
+            <ul>
+              <li><strong>10 IFC models benchmarked</strong> (0.4–73 MB)</li>
+              <li>
+                <strong>1,158 passing automated tests</strong> across distinct CP2 suites: 1,072 backend, 46 viewer
+                unit, 4 comparator and 36 browser end-to-end. One browser test is skipped and three backend tests are
+                deselected in CI.
+              </li>
+              <li><strong>9 typed read-only AI retrieval tools</strong></li>
+              <li><strong>6.1 s median local-model response latency</strong> in the selected CP2 development run</li>
+            </ul>
+            <p>
+              The construction and logistics platform is released as the v0.4.0 Git tag, with Docker Compose deployment
+              verified through GitHub Actions. The AI assistant is implemented on the published v0.5.0 development
+              branch, with locally demonstrated workflows and ongoing evaluation.
+            </p>
+            <p>
+              Future development focuses on human-confirmed AI operations, held-out model evaluation, document retrieval
+              and public deployment.
+            </p>
+          </div>
+          <aside aria-labelledby="ai-driven-bim-management--evidence-heading" class="evidence-box">
+            <h2 class="evidence-box__title" id="ai-driven-bim-management--evidence-heading">
+              Project Links &amp; Evidence
+            </h2>
+            <ul class="evidence-box__list">
+              <li>
+                <a
+                  class="evidence-box__link"
+                  href="https://github.com/ducanhnguyen05/bim-intelligence-platform"
+                  id="ai-driven-bim-management--evidence-link-0"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  GitHub — source code <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="evidence-box__link"
+                  href="https://github.com/ducanhnguyen05/bim-intelligence-platform/actions/runs/47404837520"
+                  id="ai-driven-bim-management--evidence-link-1"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  GitHub Actions — CI run <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
+          <nav aria-label="Case study pagination" class="case-study__pager">
+            <div>
+              <a class="pager-link" href="#rfid-lab-management" id="ai-driven-bim-management--pager-prev">
+                <span class="pager-link__dir">← Previous project</span>
+                <span class="pager-link__title">RFID Lab Management Platform</span>
+              </a>
+            </div>
+            <div>
+              <a
+                class="pager-link pager-link--next"
+                href="#geant4-xrf-simulation"
+                id="ai-driven-bim-management--pager-next"
+              >
+                <span class="pager-link__dir">Next project →</span>
+                <span class="pager-link__title">Geant4 XRF Simulation</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+     CASE STUDY: Geant4 XRF Simulation & Foundation Model Dataset  (opened by links to #geant4-xrf-simulation)
+     ================================================================== -->
+
+      <article
+        aria-label="Geant4 XRF Simulation &amp; Foundation Model Dataset"
+        class="case-study case"
+        id="geant4-xrf-simulation"
+      >
+        <div class="container">
+          <a class="case-study__back" href="#projects" id="geant4-xrf-simulation--back-to-projects">
+            <span aria-hidden="true">←</span> <span>Back to Projects</span>
+          </a>
+          <header class="case-study__header">
+            <p class="case-study__eyebrow">CASE STUDY 05</p>
+            <h1 class="case-study__title">Geant4 XRF Simulation &amp; Foundation Model Dataset</h1>
+            <p class="case-study__summary">
+              Used Geant4 and C++ on a supercomputer to simulate X-ray fluorescence (XRF) spectra across varied material
+              compositions, generating synthetic spectral data intended for foundation-model training.
+            </p>
+            <ul aria-label="Technologies applied" class="tech-list">
+              <li class="tech-list__item">C++</li>
+              <li class="tech-list__item">Geant4</li>
+              <li class="tech-list__item">Supercomputer / HPC</li>
+              <li class="tech-list__item">XRF Physics Simulation</li>
+            </ul>
+          </header>
+          <div aria-label="Project overview facts" class="case-study__facts">
+            <div class="fact-item">
+              <p class="fact-item__label">Context</p>
+              <p class="fact-item__value">Scientific Computing &amp; ML Data Generation</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Scope &amp; Role</p>
+              <p class="fact-item__value">Simulation &amp; dataset engineering</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Demonstrated / Measured</p>
+              <p class="fact-item__value">
+                Supercomputer-scale C++ / Geant4 XRF spectral dataset generation across diverse materials
+              </p>
+            </div>
+          </div>
+          <div class="prose">
+            <h2 id="geant4-xrf-simulation--problem">Problem</h2>
+            <p>
+              Training generalizable machine learning models for X-ray fluorescence (<strong>XRF</strong>) material
+              analysis requires spectral data spanning a wide range of elemental compositions, concentrations, and
+              matrix interactions. Collecting experimentally calibrated spectra across thousands of physical material
+              combinations in a laboratory is bottlenecked by sample preparation cost, instrument time, and limited
+              reference standards—leaving models brittle when encountering underrepresented materials.
+            </p>
+            <h2 id="geant4-xrf-simulation--contribution--scope">Contribution &amp; Scope</h2>
+            <p>
+              This work focused on the physics-simulation and dataset-generation layer: configuring
+              <strong>Geant4</strong> simulations in <strong>C++</strong> and executing batch runs on a
+              <strong>supercomputer</strong> to synthesize labeled XRF spectra across varied material definitions. The
+              resulting spectral corpus was designed specifically as training data
+              <strong>intended for foundation-model training</strong>.
+            </p>
+            <h2 id="geant4-xrf-simulation--system--technical-approach">System &amp; Technical Approach</h2>
+            <ul>
+              <li>
+                <strong>Monte Carlo XRF simulation in Geant4 and C++:</strong> Using <strong>Geant4</strong>’s
+                particle-matter interaction toolkit in <strong>C++</strong>, primary excitation beams and resulting
+                characteristic X-ray fluorescence emissions, scattering events, and detector responses were modeled from
+                physical cross-sections rather than heuristic curve fitting.
+              </li>
+              <li>
+                <strong>Why broader material coverage matters:</strong> XRF spectra exhibit non-linear phenomena—such as
+                secondary fluorescence, peak overlaps, and matrix absorption—that depend on the full elemental makeup of
+                a sample. Systematically varying material compositions in simulation exposes downstream learning
+                pipelines to rare elements, multi-element mixtures, and edge-case peak overlaps that small experimental
+                datasets miss.
+              </li>
+              <li>
+                <strong>Supercomputer execution:</strong> Monte Carlo photon-transport simulations are computationally
+                intensive when accumulating sufficient photon counts for clean spectral statistics across many material
+                configurations. Running the C++ simulation workloads on a <strong>supercomputer</strong> made broad
+                parametric sweeps practical.
+              </li>
+            </ul>
+            <h2 id="geant4-xrf-simulation--what-was-demonstrated--measured">What Was Demonstrated &amp; Measured</h2>
+            <ul>
+              <li>
+                <strong>Demonstrated scope:</strong> Implemented <strong>C++ / Geant4</strong> XRF simulations and
+                executed multi-material spectral generation runs on supercomputer infrastructure to produce labeled
+                spectra intended for foundation-model pretraining.
+              </li>
+              <li>
+                <strong>Status &amp; boundaries:</strong> Downstream foundation-model training and benchmark evaluation
+                are treated as <strong>unconfirmed</strong> within the scope of this record, which covers physics-based
+                spectral dataset generation. An example simulated spectrum can be linked here once a shareable public
+                plot or sample file is approved for release.
+              </li>
+            </ul>
+          </div>
+          <nav aria-label="Case study pagination" class="case-study__pager">
+            <div>
+              <a class="pager-link" href="#ai-driven-bim-management" id="geant4-xrf-simulation--pager-prev">
+                <span class="pager-link__dir">← Previous project</span>
+                <span class="pager-link__title">BIM Intelligence Platform</span>
+              </a>
+            </div>
+            <div>
+              <a
+                class="pager-link pager-link--next"
+                href="#smart-production-challenge"
+                id="geant4-xrf-simulation--pager-next"
+              >
+                <span class="pager-link__dir">Next project →</span>
+                <span class="pager-link__title">Smart Production Challenge</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+     CASE STUDY: Smart Production Challenge — Industrial ML & Monitoring  (opened by links to #smart-production-challenge)
+     ================================================================== -->
+
+      <article
+        aria-label="Smart Production Challenge — Industrial ML &amp; Monitoring"
+        class="case-study case"
+        id="smart-production-challenge"
+      >
+        <div class="container">
+          <a class="case-study__back" href="#projects" id="smart-production-challenge--back-to-projects">
+            <span aria-hidden="true">←</span> <span>Back to Projects</span>
+          </a>
+          <header class="case-study__header">
+            <p class="case-study__eyebrow">CASE STUDY 06 · FEBRUARY 2025</p>
+            <h1 class="case-study__title">Smart Production Challenge — Industrial ML &amp; Monitoring</h1>
+            <p class="case-study__summary">
+              Our team built a real-time steam-engine monitoring pipeline connecting physical sensors, a Beckhoff PLC,
+              MQTT messaging, and a Node-RED dashboard, while integrating a Dockerized machine learning model over HTTP
+              that published JSON predictions back to MQTT.
+            </p>
+            <ul aria-label="Technologies applied" class="tech-list">
+              <li class="tech-list__item">Beckhoff PLC</li>
+              <li class="tech-list__item">MQTT</li>
+              <li class="tech-list__item">Node-RED</li>
+              <li class="tech-list__item">Docker</li>
+              <li class="tech-list__item">HTTP / JSON ML Inference</li>
+            </ul>
+          </header>
+          <div aria-label="Project overview facts" class="case-study__facts">
+            <div class="fact-item">
+              <p class="fact-item__label">Context</p>
+              <p class="fact-item__value">BIP Challenge at PXL University of Applied Sciences and Arts</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Scope &amp; Role</p>
+              <p class="fact-item__value">Team project (1st place)</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Timeline</p>
+              <p class="fact-item__value">February 2025</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Demonstrated / Measured</p>
+              <p class="fact-item__value">
+                1st place at PXL BIP Challenge · 67% measured OEE on live steam-engine pipeline
+              </p>
+            </div>
+          </div>
+          <div class="case-study__diagram">
+            <figure class="arch-figure">
+              <div class="arch-figure__canvas">
+                <svg
+                  aria-labelledby="smart-production-challenge--spc-detail-title smart-production-challenge--spc-detail-desc"
+                  class="arch-svg"
+                  role="img"
+                  viewbox="0 0 740 316"
+                >
+                  <title id="smart-production-challenge--spc-detail-title">
+                    Smart Production Challenge system architecture: main telemetry path and distinct HTTP ML inference
+                    path
+                  </title>
+                  <desc id="smart-production-challenge--spc-detail-desc">
+                    Diagram showing two distinct paths. On the main telemetry path, steam-engine sensors send signals to
+                    a Beckhoff PLC, which publishes telemetry to MQTT for visualization on a Node-RED dashboard. On the
+                    separate HTTP inference path, an HTTP request invokes a Dockerized ML model, which returns
+                    prediction data as JSON back to MQTT.
+                  </desc>
+                  <defs>
+                    <marker
+                      id="smart-production-challenge--spc-detail-arrow-telemetry"
+                      markerheight="6.5"
+                      markerwidth="6.5"
+                      orient="auto-start-reverse"
+                      refx="8.5"
+                      refy="5"
+                      viewbox="0 0 10 10"
+                    >
+                      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F3F4F6"></path>
+                    </marker>
+                    <marker
+                      id="smart-production-challenge--spc-detail-arrow-inference"
+                      markerheight="6.5"
+                      markerwidth="6.5"
+                      orient="auto-start-reverse"
+                      refx="8.5"
+                      refy="5"
+                      viewbox="0 0 10 10"
+                    >
+                      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8BE3CA"></path>
+                    </marker>
+                  </defs>
+                  <!-- Legend bar -->
+                  <g transform="translate(20, 18)">
+                    <line
+                      marker-end="url(#smart-production-challenge--spc-detail-arrow-telemetry)"
+                      stroke="#F3F4F6"
+                      stroke-width="2"
+                      x1="0"
+                      x2="28"
+                      y1="8"
+                      y2="8"
+                    ></line>
+                    <text class="svg-mono-label" fill="#F3F4F6" x="36" y="12">MAIN TELEMETRY PATH</text>
+                    <line
+                      marker-end="url(#smart-production-challenge--spc-detail-arrow-inference)"
+                      stroke="#8BE3CA"
+                      stroke-dasharray="5 4"
+                      stroke-width="2"
+                      x1="242"
+                      x2="274"
+                      y1="8"
+                      y2="8"
+                    ></line>
+                    <text class="svg-mono-label" fill="#8BE3CA" x="282" y="12">
+                      HTTP INFERENCE &amp; JSON RETURN PATH
+                    </text>
+                  </g>
+                  <line stroke="#282E3B" stroke-width="1" x1="20" x2="720" y1="44" y2="44"></line>
+                  <!-- Node 1: Steam Engine Sensors -->
+                  <g transform="translate(20, 68)">
+                    <rect fill="#111318" height="72" rx="6" stroke="#363E4F" stroke-width="1.25" width="142"></rect>
+                    <text class="svg-node-title" fill="#F3F4F6" x="14" y="28">Sensors</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="48">Steam-engine</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="63">physical signals</text>
+                  </g>
+                  <!-- Telemetry Arrow 1 -> 2 -->
+                  <line
+                    marker-end="url(#smart-production-challenge--spc-detail-arrow-telemetry)"
+                    stroke="#F3F4F6"
+                    stroke-width="1.75"
+                    x1="162"
+                    x2="196"
+                    y1="104"
+                    y2="104"
+                  ></line>
+                  <!-- Node 2: Beckhoff PLC -->
+                  <g transform="translate(200, 68)">
+                    <rect fill="#111318" height="72" rx="6" stroke="#363E4F" stroke-width="1.25" width="146"></rect>
+                    <text class="svg-node-title" fill="#F3F4F6" x="14" y="28">Beckhoff PLC</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="48">Field acquisition</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="63">&amp; publishing</text>
+                  </g>
+                  <!-- Telemetry Arrow 2 -> 3 -->
+                  <line
+                    marker-end="url(#smart-production-challenge--spc-detail-arrow-telemetry)"
+                    stroke="#F3F4F6"
+                    stroke-width="1.75"
+                    x1="346"
+                    x2="384"
+                    y1="104"
+                    y2="104"
+                  ></line>
+                  <!-- Node 3: MQTT -->
+                  <g transform="translate(388, 68)">
+                    <rect fill="#111318" height="72" rx="6" stroke="#363E4F" stroke-width="1.25" width="136"></rect>
+                    <text class="svg-node-title" fill="#F3F4F6" x="14" y="28">MQTT</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="48">Telemetry &amp; JSON</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="63">prediction topics</text>
+                  </g>
+                  <!-- Telemetry Arrow 3 -> 4 -->
+                  <line
+                    marker-end="url(#smart-production-challenge--spc-detail-arrow-telemetry)"
+                    stroke="#F3F4F6"
+                    stroke-width="1.75"
+                    x1="524"
+                    x2="562"
+                    y1="104"
+                    y2="104"
+                  ></line>
+                  <!-- Node 4: Node-RED Dashboard -->
+                  <g transform="translate(566, 68)">
+                    <rect fill="#111318" height="72" rx="6" stroke="#363E4F" stroke-width="1.25" width="154"></rect>
+                    <text class="svg-node-title" fill="#F3F4F6" x="14" y="28">Node-RED</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="48">Live dashboard</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="14" y="63">67% measured OEE</text>
+                  </g>
+                  <!-- Distinct Lower Lane: Dockerized ML Model via HTTP -->
+                  <g transform="translate(370, 198)">
+                    <rect
+                      fill="#111318"
+                      height="92"
+                      rx="8"
+                      stroke="#8BE3CA"
+                      stroke-dasharray="4 3"
+                      stroke-opacity="0.55"
+                      stroke-width="1.25"
+                      width="246"
+                    ></rect>
+                    <text class="svg-mono-label" fill="#8BE3CA" x="16" y="22">DOCKER CONTAINER</text>
+                    <text class="svg-node-title" fill="#F3F4F6" x="16" y="46">Dockerized ML Model</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="16" y="66">Stateless HTTP inference service</text>
+                    <text class="svg-node-sub" fill="#A7B0BE" x="16" y="81">emitting JSON prediction payloads</text>
+                  </g>
+                  <!-- HTTP Inference Request Path: Node-RED (x=643, y=140) down and into Docker ML Model right side (x=616, y=244) -->
+                  <path
+                    d="M 652 140 L 652 244 L 620 244"
+                    fill="none"
+                    marker-end="url(#smart-production-challenge--spc-detail-arrow-inference)"
+                    stroke="#8BE3CA"
+                    stroke-dasharray="5 4"
+                    stroke-width="1.75"
+                  ></path>
+                  <text class="svg-mono-note" fill="#8BE3CA" x="660" y="196">HTTP</text>
+                  <text class="svg-mono-note" fill="#A7B0BE" x="660" y="211">request</text>
+                  <!-- JSON Prediction Return Path: Docker ML Model top/left (x=456, y=198) up into MQTT bottom (x=456, y=144) -->
+                  <path
+                    d="M 456 198 L 456 145"
+                    fill="none"
+                    marker-end="url(#smart-production-challenge--spc-detail-arrow-inference)"
+                    stroke="#8BE3CA"
+                    stroke-dasharray="5 4"
+                    stroke-width="1.75"
+                  ></path>
+                  <text class="svg-mono-note" fill="#8BE3CA" x="278" y="169">JSON prediction</text>
+                  <text class="svg-mono-note" fill="#A7B0BE" x="278" y="184">returned to MQTT</text>
+                </svg>
+              </div>
+              <figcaption class="arch-figure__caption">
+                <span class="arch-figure__tag">System Diagram</span>
+                Steam-engine telemetry flows from physical sensors through the Beckhoff PLC and MQTT to the Node-RED
+                dashboard, while ML inference runs over a separate HTTP path to a Dockerized model that publishes JSON
+                predictions back to MQTT.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="prose">
+            <h2 id="smart-production-challenge--problem">Problem</h2>
+            <p>
+              Industrial equipment monitoring often stops at raw telemetry visualization: operators can watch live
+              signals, but integrating machine learning inference directly into operational control-room views
+              introduces protocol mismatches between industrial field hardware and modern containerized ML runtimes.
+              During the Blended Intensive Programme (BIP) Smart Production Challenge at PXL in February 2025, the
+              objective was to connect a physical steam-engine setup to a live monitoring pipeline and close the loop
+              with automated model predictions without disrupting telemetry flow.
+            </p>
+            <h2 id="smart-production-challenge--team-contribution--scope">Team Contribution &amp; Scope</h2>
+            <p>
+              Working as part of an interdisciplinary challenge team, we designed and integrated the end-to-end data
+              path from PLC acquisition through live visualization and containerized inference. Rather than coupling
+              model execution directly inside industrial control logic, the team separated real-time telemetry transport
+              from model serving so the dashboard and messaging layer remained responsive while predictions were
+              requested and returned asynchronously as structured JSON.
+            </p>
+            <h2 id="smart-production-challenge--system--technical-approach">System &amp; Technical Approach</h2>
+            <p>
+              The architecture separates continuous equipment telemetry from model inference into two explicit paths:
+            </p>
+            <ul>
+              <li>
+                <strong>Main telemetry path:</strong> Physical sensors on the steam engine feed signals into a
+                <strong>Beckhoff PLC</strong>, which publishes operational readings to <strong>MQTT</strong>. A
+                <strong>Node-RED dashboard</strong> subscribes to the telemetry stream to display live operating state
+                and compute operational indicators.
+              </li>
+              <li>
+                <strong>HTTP inference path:</strong> To run machine learning inference without embedding Python/ML
+                dependencies into the PLC or dashboard runtime, the team packaged the model inside a
+                <strong>Docker</strong> container exposing an <strong>HTTP</strong> endpoint. Inference requests are
+                sent over HTTP to the containerized model, and the resulting prediction payload is returned to
+                <strong>MQTT</strong> formatted as <strong>JSON</strong>, making predictions available alongside live
+                telemetry on the Node-RED dashboard.
+              </li>
+            </ul>
+            <p>
+              Keeping inference behind a stateless HTTP boundary inside Docker allowed model updates and container
+              restarts to occur independently of PLC acquisition and MQTT message routing.
+            </p>
+            <h2 id="smart-production-challenge--what-was-demonstrated--measured">
+              What Was Demonstrated &amp; Measured
+            </h2>
+            <ul>
+              <li>
+                <strong>Competition result:</strong> Awarded <strong>first place</strong> at the BIP Smart Production
+                Challenge at PXL (February 2025).
+              </li>
+              <li>
+                <strong>Live end-to-end integration:</strong> Demonstrated continuous sensor-to-PLC-to-MQTT telemetry
+                into Node-RED alongside live round-trip HTTP calls to the Dockerized ML service returning JSON
+                prediction messages to MQTT.
+              </li>
+              <li>
+                <strong>Measured OEE:</strong> The monitoring pipeline reported a
+                <strong>67% measured Overall Equipment Effectiveness (OEE)</strong> during operation.
+                <em
+                  >(Note: 67% reflects measured OEE from the monitoring setup; no separate ML model accuracy score,
+                  baseline comparison, or percentage uplift was recorded.)</em
+                >
+              </li>
+            </ul>
+          </div>
+          <nav aria-label="Case study pagination" class="case-study__pager">
+            <div>
+              <a class="pager-link" href="#geant4-xrf-simulation" id="smart-production-challenge--pager-prev">
+                <span class="pager-link__dir">← Previous project</span>
+                <span class="pager-link__title">Geant4 XRF Simulation</span>
+              </a>
+            </div>
+            <div></div>
+          </nav>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+     ENLARGED SCREENSHOT DIALOG (used by every gallery)
+     ================================================================== -->
+
+      <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+        <form method="dialog" class="lightbox__bar">
+          <button class="lightbox__close" aria-label="Close enlarged screenshot">Close ✕</button>
+        </form>
+        <img class="lightbox__img" alt="" />
+        <p class="lightbox__caption"></p>
+      </dialog>
+    </main>
+
+    <!-- ==================================================================
+     FOOTER
+     ================================================================== -->
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Duc Anh Nguyen · AI &amp; Software Engineer</p>
+        <div class="site-footer__links">
+          <a href="#projects" id="footer-projects">Projects</a>
+          <a href="https://github.com/ducanhnguyen05" id="footer-github" rel="noopener noreferrer" target="_blank">
+            GitHub (ducanhnguyen05)
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ducanh05-nguyen/"
+            id="footer-linkedin"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            LinkedIn (ducanh05-nguyen)
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================================================================
+     SCRIPTS (optional: the page also works without JavaScript)
+     ================================================================== -->
+
+    <script>
+      // 1) Click-to-enlarge screenshots: any <a data-lightbox> opens its image in the dialog.
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = lightbox.querySelector(".lightbox__img");
+      const lightboxCaption = lightbox.querySelector(".lightbox__caption");
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a[data-lightbox]");
+        if (!link || typeof lightbox.showModal !== "function") return;
+        event.preventDefault();
+        lightboxImg.src = link.href;
+        lightboxImg.alt = link.querySelector("img")?.alt ?? "";
+        lightboxCaption.textContent = link.dataset.caption ?? "";
+        lightbox.showModal();
+      });
+
+      // Close when clicking the dark area around the image.
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+
+      // 2) Browser tab title follows the open case study.
+      const homeTitle = document.title;
+      function updateTitle() {
+        const open = document.querySelector(".case:target");
+        document.title = open ? `${open.getAttribute("aria-label")} — Duc Anh Nguyen` : homeTitle;
+      }
+      window.addEventListener("hashchange", updateTitle);
+      updateTitle();
+    </script>
+  </body>
+</html>

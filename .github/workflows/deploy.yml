@@ -23,12 +23,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Install, build, and upload site
-        uses: withastro/action@v6
-        # Project-site deployment: https://ducanhnguyen05.github.io/duc-anh-portfolio/
-        env:
-          ASTRO_SITE: 'https://ducanhnguyen05.github.io'
-          ASTRO_BASE: '/duc-anh-portfolio'
+      # No build step: the site is index.html plus the images/, fonts/ and cv/ folders.
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html favicon.svg _site/
+          cp -r images fonts cv _site/
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
 
   deploy:
     needs: build

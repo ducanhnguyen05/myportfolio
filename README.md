@@ -1,132 +1,113 @@
-# Duc Anh Nguyen — AI/ML & Software Engineering Portfolio
+# Duc Anh Nguyen — Portfolio (single-file version)
 
-Static technical portfolio built with **Astro**, **TypeScript**, and **plain CSS**, designed for fast static delivery on GitHub Pages with zero client-side framework overhead.
+The whole website is **one file, `index.html`**. There is no build step, no `npm install` and no framework.
+Edit the file, save it and open it in a browser.
 
-## Quick Start
-
-```bash
-npm install
-npm run dev       # Start local dev server at http://localhost:4321/duc-anh-portfolio/
-npm run check     # Run Astro + TypeScript diagnostics
-npm run build     # Build static production output into dist/
-npm run preview   # Preview the built dist/ folder locally
+```
+index.html      the whole site: styles, homepage, every case study and the small scripts
+images/         screenshots, one folder per project (bim/, nosql/, rfid/)
+fonts/          the three fonts the site uses
+cv/             optional public CV (PDF)
+favicon.svg     browser tab icon
 ```
 
-The production build writes static HTML, CSS, SVG diagrams, and self-hosted font assets to the **`dist/`** directory.
+## Preview on your computer
 
----
+Double-click `index.html`, or open it in any browser. Everything works from the file, including the case
+studies and click-to-enlarge screenshots.
 
-## Project Structure & Key Files for Edits
+## How the file is organised
 
-The repository is organized so future manual or agent edits stay predictable and isolated:
+Search `index.html` for these capital headings (Ctrl+F / Cmd+F):
 
-- **`src/data/profile.ts`** — Name, role (`Data Engineering student at SAMK`), two-line hero positioning, GitHub (`ducanhnguyen05`) and LinkedIn (`ducanh05-nguyen`) links, experience, education, project-mapped skills, and public CV configuration.
-- **`src/content/projects/*.md`** — Individual project case studies managed as a typed Astro Content Collection (validated by `src/content.config.ts`). Each `.md` file generates a shareable static page at `/projects/<filename-without-extension>/`.
-- **`src/styles/global.css`** — All visual tokens (`--color-bg`, `--color-surface`, `--color-text`, `--color-text-secondary`, `--color-accent`), self-hosted `@fontsource` font imports (`Instrument Sans`, `Inter`, `IBM Plex Mono`), layout rules, focus states, and `@media (prefers-reduced-motion: reduce)` handling.
-- **`src/components/Diagram*.astro`** — Original, accessible inline SVG system diagrams.
-- **`src/utils/paths.ts`** — Base-path helper (`withBase`) ensuring internal links and assets work under both `/` (account site) and `/<repo-name>/` (project site), plus build-time verification for the optional public CV file.
+| Heading in the file           | What it contains                                                    |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `<style>` (top of the file)   | colours, fonts, layout. Colours are the `--color-…` lines near the top |
+| `HEADER / NAVIGATION`         | the top menu                                                        |
+| `HOMEPAGE`                    | `ABOUT`, `EXPERIENCE`, `PROJECTS`, `SKILLS`, `CONTACT`              |
+| `CASE STUDY: <title>`         | one block per project page                                          |
+| `FOOTER`, `SCRIPTS`           | footer links; the click-to-enlarge script                           |
 
----
+Each case study is an `<article class="case-study case" id="...">`. It stays hidden until the address ends
+with its id, for example `index.html#rfid-lab-management`. So any link with `href="#rfid-lab-management"`
+opens that page, and the homepage hides while it is open. The ids are:
 
-## How to Add or Edit a Project
+`nosql-grading-system`, `rfid-lab-management`, `ai-driven-bim-management`, `geant4-xrf-simulation`,
+`smart-production-challenge`.
 
-1. Create a new Markdown file in `src/content/projects/`, for example `src/content/projects/my-new-project.md`. Its URL will automatically become `/projects/my-new-project/`.
-2. Include the frontmatter defined in `src/content.config.ts`:
+## Images
 
-```markdown
----
-order: 6
-featured: false
-category: selected # 'selected' (main grid) or 'additional' (compact row)
-title: "Project Title"
-shortTitle: "Short Title"
-seoDescription: "One-sentence meta description for search and link previews."
-context: "Course / Organization / Competition"
-timeline: "Spring 2026" # Optional — omit if unconfirmed
-collaboration: "Individual project" # Or "Team project"
-outcomeHighlight: "Key verified outcome or metric"
-summary: "Two-sentence summary shown on the home page and case-study header."
-stack:
-  - "Python"
-  - "Docker"
-evidenceLinks:
-  - label: "GitHub Repository — Project Service"
-    url: "https://github.com/ducanhnguyen05/example-repo"
-    verified: true
----
+All screenshots are in `images/<project>/`:
 
-## Problem
-...
+- `images/nosql/` — 4 NoSQL before/after screenshots
+- `images/rfid/` — 7 RFID screenshots
+- `images/bim/` — 15 BIM screenshots
 
-## My Contribution
-...
+### Replace a screenshot
 
-## System & Technical Approach
-...
+1. Save the new picture **with exactly the same file name** in the same folder, replacing the old one.
+2. If the new picture has a different size, update its `width="…"` and `height="…"` in `index.html`
+   (search the file name to find it). Use the picture's real pixel size; your file browser shows it in the
+   file's details. The numbers keep the page from jumping while the image loads.
 
-## What Was Demonstrated & Measured
-...
+### Add a screenshot
+
+1. Put the file in the project's folder, for example `images/rfid/rfid-new-screen.webp`. WebP, PNG and JPG
+   all work. Keep it under about 300 KB (export as WebP, around 1600 px wide).
+2. In `index.html`, find the case study and paste this where the picture should appear, then change the
+   four marked parts:
+
+```html
+<figure class="shot">
+  <a class="shot__link" data-lightbox href="images/rfid/rfid-new-screen.webp"
+     data-caption="CAPTION shown when the picture is enlarged">
+    <img src="images/rfid/rfid-new-screen.webp" width="1600" height="900" loading="lazy" decoding="async"
+         alt="DESCRIPTION of what the picture shows, for screen readers" />
+  </a>
+  <figcaption class="shot__caption">CAPTION shown under the picture</figcaption>
+</figure>
 ```
 
-3. **Evidence links:** Links inside `evidenceLinks` render **only** when a valid URL is provided and `verified` is `true` (default). Leave `evidenceLinks: []` until public repositories, demos, or documentation links are ready to share.
-4. **Example XRF spectrum (Geant4 project):** Once you have a shareable spectrum image, place it in `public/images/xrf-spectrum.png` and add `spectrumAsset` to `src/content/projects/geant4-xrf-simulation.md`:
+- `width` / `height`: the picture's real pixel size.
+- Clicking the picture opens it large; that comes from `data-lightbox`.
 
-```yaml
-spectrumAsset:
-  src: "/images/xrf-spectrum.png"
-  alt: "Simulated Geant4 XRF photon count spectrum across energy channels"
-  caption: "Example simulated XRF spectrum generated with Geant4 and C++."
+**Two pictures side by side:** put both `<figure>` blocks inside
+
+```html
+<div class="shots__row shots__row--ratio" style="--cols: 1.78fr 1.78fr">
+  …first figure…
+  …second figure…
+</div>
 ```
 
----
+Each number in `--cols` is that picture's width ÷ height (1600 × 900 → `1.78fr`), so both pictures get the
+same height. On phones they stack automatically.
 
-## How to Add or Replace the Public CV
+### Before you publish a screenshot
 
-For privacy, **do not commit your raw CV containing your phone number or private address**. `.gitignore` blocks `Duc_Anh_Nguyen*.pdf` in the repository root as an extra safeguard.
+Everything in `images/` is public. Before adding one, cover or crop out IP and MAC addresses, tag IDs,
+usernames, emails, passwords or tokens, database table names, and private customer building models.
+Remove location data by exporting the picture again (for example as WebP).
 
-When you have a redacted, public-ready PDF:
+## Other common edits
 
-1. Place the approved PDF at **`public/cv/duc-anh-nguyen-cv.pdf`** (or choose another filename inside `public/cv/`).
-2. Confirm `cv` in `src/data/profile.ts`:
-   ```ts
-   cv: {
-     enabled: true,
-     publicFile: 'cv/duc-anh-nguyen-cv.pdf',
-     downloadLabel: 'Download CV',
-   }
-   ```
-3. Run `npm run build`. The build checks whether `public/cv/duc-anh-nguyen-cv.pdf` exists on disk:
-   - **File absent or `enabled: false`:** No "Download CV" link is rendered anywhere on the site.
-   - **File present and `enabled: true`:** The "Download CV" action automatically appears in the hero, contact panel, and footer.
-4. To replace the CV later, overwrite `public/cv/duc-anh-nguyen-cv.pdf` and push to `main` (or rebuild). To hide it again, delete the PDF from `public/cv/` or set `enabled: false`.
+- **Text:** search for the sentence and change it.
+- **Skills:** under `SKILLS`, each category is a `skills__group`. Add a skill with
+  `<li class="skills__tag">New skill</li>`.
+- **Project card:** under `PROJECTS`, each card is an `<article class="project-card">`. Their order on
+  the page is the order in the file.
+- **New case study:** copy a whole `CASE STUDY` `<article>…</article>` block, give it a new `id`, and link
+  to it from its card with `href="#the-new-id"`. Ids inside the block must be unique, so start them
+  with the new project id.
+- **CV:** put an approved PDF in `cv/` named `duc-anh-nguyen-cv.pdf`, then in `CONTACT` remove the
+  comment marks around the "Download CV" line.
 
----
+## Publishing
 
-## Deploying to GitHub Pages
+- **GitHub Pages:** the workflow in `.github/workflows/deploy.yml` uploads the files as they are on every
+  push to `main`. It can also be run by hand on another branch from **Actions → Deploy to GitHub Pages →
+  Run workflow**, if that branch is allowed in **Settings → Environments → github-pages**.
+- **Netlify:** `netlify.toml` publishes the folder as it is, with no build command.
 
-This project includes `.github/workflows/deploy.yml` following the official Astro GitHub Pages deployment workflow (`withastro/action@v6` + `actions/deploy-pages@v5`). Astro builds static files into **`dist/`**, which the workflow uploads and deploys automatically on pushes to `main`.
-
-### Step 1: Base Path (Project Site vs. Account Site)
-
-#### Current setup — Project Repository (`https://ducanhnguyen05.github.io/duc-anh-portfolio/`) *(Default)*
-This repository (`ducanhnguyen05/duc-anh-portfolio`) is configured as a GitHub Pages **project site**:
-- `astro.config.mjs` defaults `site` to `'https://ducanhnguyen05.github.io'` and `base` to `'/duc-anh-portfolio'`.
-- `.github/workflows/deploy.yml` also passes the same values explicitly to the build:
-  ```yaml
-  env:
-    ASTRO_SITE: 'https://ducanhnguyen05.github.io'
-    ASTRO_BASE: '/duc-anh-portfolio'
-  ```
-- Local `npm run build` / `npm run preview` therefore serve the site under `/duc-anh-portfolio/`.
-
-#### Alternative — Account Site (`https://ducanhnguyen05.github.io`)
-If you later move the site to a repository named **`ducanhnguyen05.github.io`**, serve it from the root by setting `ASTRO_BASE: '/'` in `.github/workflows/deploy.yml` (and changing the `base` default in `astro.config.mjs` to `'/'` for local builds).
-
-All internal navigation links, case-study URLs, favicons, and bundled font/CSS assets automatically route through the configured `base`.
-
-### Step 2: Enable GitHub Actions in Repository Settings
-
-1. Push this folder to your GitHub repository's `main` branch (including `package.json`, `package-lock.json`, and `.github/workflows/deploy.yml`).
-2. On GitHub, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions** (do *not* select "Deploy from a branch"; the workflow builds the **`dist/`** folder automatically and publishes it as a Pages artifact).
-4. Open the **Actions** tab to watch **Deploy to GitHub Pages** complete, or trigger it manually via **Run workflow**.
+All links are relative, so the site works at `https://ducanhnguyen05.netlify.app/` and at
+`https://ducanhnguyen05.github.io/duc-anh-portfolio/` alike.
