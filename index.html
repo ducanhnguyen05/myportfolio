@@ -2491,6 +2491,34 @@
         color: var(--color-text-secondary);
       }
 
+      /* GitHub link next to the case-study link on project cards */
+      .project-card__links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+      }
+
+      .project-gh {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+      }
+
+      .project-gh:hover {
+        color: var(--lime);
+      }
+
+      .project-gh__mark {
+        width: 1rem;
+        height: 1rem;
+        fill: currentColor;
+      }
+
       .project-card {
         padding: 1.45rem 1.5rem 1.3rem;
       }
@@ -4285,14 +4313,27 @@
                     <li class="tech-list__item">Pytest</li>
                   </ul>
                   <div class="project-card__footer">
-                    <a
-                      aria-label="Read case study: NoSQL Integration with Moodle CodeRunner"
-                      class="project-cta"
-                      href="#nosql-grading-system"
-                      id="card-cta-nosql-grading-system"
-                    >
-                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
-                    </a>
+                    <div class="project-card__links">
+                      <a
+                        aria-label="Read case study: NoSQL Integration with Moodle CodeRunner"
+                        class="project-cta"
+                        href="#nosql-grading-system"
+                        id="card-cta-nosql-grading-system"
+                      >
+                        <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                      </a>
+                      <a
+                        aria-label="Source code on GitHub: NoSQL Integration with Moodle CodeRunner (opens in a new tab)"
+                        class="project-gh"
+                        href="https://github.com/ducanhnguyen05/nosql_cloud/tree/release/v3"
+                        id="card-github-nosql-grading-system"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <svg aria-hidden="true" class="project-gh__mark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+                        <span>GitHub</span> <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                     <span class="status-label status-label--done">
                       <span aria-hidden="true" class="status-label__dot"></span>
                       <span class="visually-hidden">Status: </span>Shipped
@@ -4323,17 +4364,30 @@
                     <li class="tech-list__item">RFID</li>
                   </ul>
                   <div class="project-card__footer">
-                    <a
-                      aria-label="Read case study: RFID Lab Management Platform"
-                      class="project-cta"
-                      href="#rfid-lab-management"
-                      id="card-cta-rfid-lab-management"
-                    >
-                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
-                    </a>
+                    <div class="project-card__links">
+                      <a
+                        aria-label="Read case study: RFID Lab Management Platform"
+                        class="project-cta"
+                        href="#rfid-lab-management"
+                        id="card-cta-rfid-lab-management"
+                      >
+                        <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                      </a>
+                      <a
+                        aria-label="Source code on GitHub: RFID Lab Management Platform (RFID-1) (opens in a new tab)"
+                        class="project-gh"
+                        href="https://github.com/ducanhnguyen05/RFID-1"
+                        id="card-github-rfid-lab-management"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <svg aria-hidden="true" class="project-gh__mark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+                        <span>GitHub</span> <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                     <span class="status-label status-label--done">
                       <span aria-hidden="true" class="status-label__dot"></span>
-                      <span class="visually-hidden">Status: </span>Delivered
+                      <span class="visually-hidden">Status: </span>Shipped
                     </span>
                   </div>
                 </div>
@@ -4360,14 +4414,27 @@
                     <li class="tech-list__item">Docker</li>
                   </ul>
                   <div class="project-card__footer">
-                    <a
-                      aria-label="Read case study: BIM Intelligence Platform"
-                      class="project-cta"
-                      href="#ai-driven-bim-management"
-                      id="card-cta-ai-driven-bim-management"
-                    >
-                      <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
-                    </a>
+                    <div class="project-card__links">
+                      <a
+                        aria-label="Read case study: BIM Intelligence Platform"
+                        class="project-cta"
+                        href="#ai-driven-bim-management"
+                        id="card-cta-ai-driven-bim-management"
+                      >
+                        <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                      </a>
+                      <a
+                        aria-label="Source code on GitHub: BIM Intelligence Platform (opens in a new tab)"
+                        class="project-gh"
+                        href="https://github.com/ducanhnguyen05/bim-intelligence-platform"
+                        id="card-github-ai-driven-bim-management"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <svg aria-hidden="true" class="project-gh__mark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+                        <span>GitHub</span> <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                     <span class="status-label status-label--done">
                       <span aria-hidden="true" class="status-label__dot"></span>
                       <span class="visually-hidden">Status: </span>v0.5.0 released
@@ -5456,7 +5523,7 @@
             <h1 class="case-study__title">RFID Lab Management Platform</h1>
             <span class="status-label status-label--done case-study__status">
               <span aria-hidden="true" class="status-label__dot"></span>
-              <span class="visually-hidden">Status: </span>Delivered
+              <span class="visually-hidden">Status: </span>Shipped
             </span>
             <ul aria-label="Technologies applied" class="tech-list">
               <li class="tech-list__item">Python</li>
@@ -5695,18 +5762,36 @@
               Our team introduced a component-based React interface with bilingual support, improved label printing and
               clearer workflow states.
             </p>
+            <h4 id="rfid-lab-management--design-process">Design process — from prototype to operational workflow</h4>
+            <p>
+              <strong>1. Understand the problem.</strong> Laboratory staff needed a clearer way to register and print RFID
+              labels. The original prototype exposed the core functionality, but the workflow and form organization
+              needed refinement for routine use.
+            </p>
+            <p>
+              <strong>2. Feedback and design decisions.</strong> Staff feedback highlighted two different registration
+              needs: general-purpose items retained in the lab and items associated with short-term projects. We
+              introduced distinct general-purpose and project-specific registration options, organized the available
+              fields around each workflow, and improved the visual hierarchy and clarity of the interface. The design work
+              was collaborative; my contribution included backend integration and iterative UI/UX refinement with the
+              team.
+            </p>
+            <p>
+              <strong>3. Refine the workflow.</strong> The revised application guides staff through printing, scanning and
+              saving items, with live label previews and English/Finnish interface support.
+            </p>
             <div class="prose-embed">
               <div class="shots shots__row shots--compare">
                 <figure class="shot">
-                  <p class="shot__label">Before — Prototype</p>
+                  <p class="shot__label">Initial prototype — registration and printing workflow</p>
                   <a
                     class="shot__link"
-                    data-caption="Original Django-based label printing interface."
+                    data-caption="One long form holds every field, with logos chosen from image options; a small text preview and the RFID tag panel sit apart from the form."
                     data-lightbox=""
                     href="images/rfid/rfid-printer-before.webp"
                   >
                     <img
-                      alt="Original label printing interface with a registration form, logo selection and print buttons on a blue background."
+                      alt="Original label printing interface with a single registration form, logo selection and print buttons on a blue background."
                       decoding="async"
                       height="550"
                       loading="lazy"
@@ -5714,18 +5799,21 @@
                       width="1005"
                     />
                   </a>
-                  <figcaption class="shot__caption">Original Django-based label printing interface.</figcaption>
+                  <figcaption class="shot__caption">
+                    One long form holds every field, with logos chosen from image options; a small text preview and the
+                    RFID tag panel sit apart from the form.
+                  </figcaption>
                 </figure>
                 <figure class="shot">
-                  <p class="shot__label">After — Operational application</p>
+                  <p class="shot__label">Revised workflow — registration options and clearer inputs</p>
                   <a
                     class="shot__link"
-                    data-caption="Modernized React interface with guided registration and live label preview."
+                    data-caption="A printing purpose (general organizing or project) is chosen first; printed-tag fields are grouped with helper text, database-only details are kept separate, and a live tag preview sits beside the form."
                     data-lightbox=""
                     href="images/rfid/rfid-printer-after.webp"
                   >
                     <img
-                      alt="Modernized label registration interface with a guided form, printing purpose options, live label preview and RFID tag information panel."
+                      alt="Revised label registration interface with a printing purpose choice between general organizing and project, grouped printed tag fields with helper text, a live printed tag preview and an RFID tag information panel."
                       decoding="async"
                       height="524"
                       loading="lazy"
@@ -5734,11 +5822,18 @@
                     />
                   </a>
                   <figcaption class="shot__caption">
-                    Modernized React interface with guided registration and live label preview.
+                    A printing purpose (general organizing or project) is chosen first; printed-tag fields are grouped with
+                    helper text, database-only details are kept separate, and a live tag preview sits beside the form.
                   </figcaption>
                 </figure>
               </div>
             </div>
+            <p>
+              <strong>4. Outcome.</strong> The label registration application was used to label 100+ laboratory items. The
+              tracking system (RFID-2) remained at demonstrator level. No timed usability study or measured efficiency
+              improvement is claimed.
+            </p>
+            <p>The print–scan–save workflow of the revised application:</p>
             <div class="prose-embed">
               <figure aria-labelledby="rfid-lab-management--dg-rfid-flow-caption" class="arch-figure diagram">
                 <div class="arch-figure__canvas diagram__canvas">
@@ -5964,6 +6059,18 @@
                  Update values here only.
                  ============================================================ -->
             <h2 id="ai-driven-bim-management--my-contribution">My contribution</h2>
+            <h3 id="ai-driven-bim-management--original-team-project">Original team project</h3>
+            <!-- Source: the portfolio's original BIM case study. Add dates and other
+                 individual responsibilities here only once they are confirmed. -->
+            <p>
+              In the RoboAI Academy feasibility study, I worked as part of a team exploring how BIM data could support
+              construction workflows.
+            </p>
+            <ul>
+              <li>Assessed BIM coordination workflows to identify where material quantities, classifications and status updates were converted manually between models, spreadsheets and tracking tools.</li>
+              <li>Built material-tracking prototypes to test AI-assisted extraction, mapping and tracking of building material records.</li>
+            </ul>
+            <h3 id="ai-driven-bim-management--independent-redevelopment">Independent redevelopment</h3>
             <p>
               Following the original team feasibility study, I independently led the redevelopment of the platform, from
               requirements and architecture to implementation and evaluation.
@@ -6267,6 +6374,15 @@
               </figure>
             </div>
 
+            <h2 id="ai-driven-bim-management--engineering-challenge">Engineering challenge</h2>
+            <h3 id="ai-driven-bim-management--safe-ai-interaction">Safe AI interaction with project data</h3>
+            <p>
+              The central challenge was letting an LLM work with project records without bypassing user permissions or
+              modifying the database directly. I addressed it through permission-controlled tool calling, deterministic
+              validation, explicit user confirmation and transactional execution. This keeps probabilistic language
+              interpretation separate from deterministic business operations, preserving authorization and data integrity.
+            </p>
+
             <h2 id="ai-driven-bim-management--evaluation--results">Engineering evaluation</h2>
             <p>
               I evaluated two locally served models on a frozen set of 100 distinct held-out cases, running each model
@@ -6285,7 +6401,7 @@
                 </li>
                 <li class="kpi">
                   <p class="kpi__value">500/500</p>
-                  <p class="kpi__label">Authorization checks passed in all four runs</p>
+                  <p class="kpi__label">Authorization checks passed across four runs (125 per run)</p>
                 </li>
               </ul>
             </div>
@@ -6328,8 +6444,8 @@
                   </div>
                   </div>
                   <dl class="evalp__conditions">
-                    <div><dt>Authorization checks</dt><dd>500/500 in all four runs</dd></div>
-                    <div><dt>Prompt injection checks</dt><dd>24/24 in all four runs</dd></div>
+                    <div><dt>Authorization checks</dt><dd>500/500 across four runs (125 per run)</dd></div>
+                    <div><dt>Prompt injection checks</dt><dd>24/24 across four runs (6 per run)</dd></div>
                     <div><dt>Automated regression tests</dt><dd>1,452 passing</dd></div>
                     <div><dt>Data</dt><dd>Synthetic Riverside Clinic project, real local inference</dd></div>
                   </dl>
