@@ -6059,16 +6059,11 @@
                  Update values here only.
                  ============================================================ -->
             <h2 id="ai-driven-bim-management--my-contribution">My contribution</h2>
-            <h3 id="ai-driven-bim-management--original-team-project">Original team project</h3>
-            <!-- Source: the portfolio's original BIM case study. Add dates and other
-                 individual responsibilities here only once they are confirmed. -->
-            <p>
-              In the RoboAI Academy feasibility study, I worked as part of a team exploring how BIM data could support
-              construction workflows.
-            </p>
+            <h3 id="ai-driven-bim-management--original-team-project">Original team feasibility study · 15 September–31 October 2025</h3>
             <ul>
-              <li>Assessed BIM coordination workflows to identify where material quantities, classifications and status updates were converted manually between models, spreadsheets and tracking tools.</li>
-              <li>Built material-tracking prototypes to test AI-assisted extraction, mapping and tracking of building material records.</li>
+              <li>Researched hybrid AI architectures and designed the AI Hub concept.</li>
+              <li>Developed management interfaces and sample databases, implementing a GPT-powered LangChain SQL agent prototype.</li>
+              <li>Implemented interactive IFC element property inspection using Web-IFC.</li>
             </ul>
             <h3 id="ai-driven-bim-management--independent-redevelopment">Independent redevelopment</h3>
             <p>
@@ -6108,11 +6103,16 @@
               practical AI integration. The redevelopment progressed from a standalone 3D viewer into an integrated
               platform with construction management, material logistics and an evaluated local AI assistant.
             </p>
+            <p>
+              The original study explored a hybrid AI architecture with departmental assistants. The redevelopment
+              adopted local inference, structured tool calling and deterministic authorization to improve privacy and
+              control.
+            </p>
             <div class="prose-embed prose-embed--wide">
               <ol aria-label="Development timeline" class="milestones milestones--3 milestones--5">
                 <li class="milestones__item">
                   <span class="milestones__version">Team prototype</span>
-                  <span class="milestones__title">RoboAI Academy · Feasibility study</span>
+                  <span class="milestones__title">RoboAI Academy · Sep–Oct 2025</span>
                   <span class="milestones__state">IFC visualization, property inspection, departmental interfaces and early AI exploration.</span>
                 </li>
                 <li class="milestones__item">
@@ -6141,7 +6141,7 @@
               <div class="shots shots__row shots--compare">
                 <div class="shots__col">
                   <figure class="shot">
-                    <p class="shot__label">Original team prototype · Feasibility study</p>
+                    <p class="shot__label">Original team prototype · Sep–Oct 2025</p>
                     <a class="shot__link" data-caption="Basic IFC visualization and property inspection." data-lightbox="" href="images/bim/bim-prototype-viewer.webp">
                       <img alt="Original team prototype: a house model with a curved roof in a basic browser viewer, with a code toolbar and a small properties popup for the selected roof." decoding="async" height="444" loading="lazy" src="images/bim/bim-prototype-viewer.webp" width="1530" />
                     </a>
@@ -6377,10 +6377,9 @@
             <h2 id="ai-driven-bim-management--engineering-challenge">Engineering challenge</h2>
             <h3 id="ai-driven-bim-management--safe-ai-interaction">Safe AI interaction with project data</h3>
             <p>
-              The central challenge was letting an LLM work with project records without bypassing user permissions or
-              modifying the database directly. I addressed it through permission-controlled tool calling, deterministic
-              validation, explicit user confirmation and transactional execution. This keeps probabilistic language
-              interpretation separate from deterministic business operations, preserving authorization and data integrity.
+              The main challenge was enabling LLM-driven interactions without bypassing permissions or directly
+              modifying the database. I separated language interpretation from business operations through
+              permission-controlled tools, deterministic validation, human confirmation and transactional execution.
             </p>
 
             <h2 id="ai-driven-bim-management--evaluation--results">Engineering evaluation</h2>
