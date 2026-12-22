@@ -4027,6 +4027,86 @@
       main:has(.case:target) .home {
         display: none;
       }
+    
+      /* Electrical Symbol Detection case study */
+      .prose .milestones--7 {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+
+      .evo-figure {
+        margin: 0;
+      }
+
+      .dg-esr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 1.25rem;
+        align-items: stretch;
+      }
+
+      .dg-esr__full {
+        grid-column: 1 / -1;
+      }
+
+      .evalpair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: stretch;
+      }
+
+      .shots--workflow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+        gap: 1rem;
+        align-items: start;
+        margin-top: 1rem;
+      }
+
+      .shots--workflow__steps {
+        display: grid;
+        gap: 1rem;
+        min-width: 0;
+      }
+
+      .modes__table {
+        min-width: 32rem;
+      }
+
+      .prose .modes__table tbody th {
+        width: 22%;
+      }
+
+      @media (max-width: 760px) {
+        .dg-esr,
+        .evalpair,
+        .shots--workflow {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .dg-esr__pair2 {
+          display: none;
+        }
+
+        .prose .milestones--7 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .modes__table {
+          min-width: 0;
+          font-size: 0.78rem;
+        }
+
+        .modes__table th,
+        .modes__table td {
+          padding: 0.55rem 0.6rem;
+        }
+
+        .shots--workflow__inspector {
+          justify-self: center;
+          width: min(100%, 15rem);
+        }
+      }
     </style>
   </head>
   <body>
@@ -4445,16 +4525,57 @@
               <article aria-labelledby="project-title-electrical-symbol-detection" class="project-card">
                 <span aria-hidden="true" class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3" /><path d="M16 4h3a1 1 0 0 1 1 1v3" /><path d="M20 16v3a1 1 0 0 1-1 1h-3" /><path d="M8 20H5a1 1 0 0 1-1-1v-3" /><path d="m12.5 7-3 5.5h5l-3 5.5" /></svg></span>
                 <h3 class="project-card__title" id="project-title-electrical-symbol-detection">
-                  Electrical Symbol Detection
+                  <a href="#electrical-symbol-detection" id="card-title-link-electrical-symbol-detection">
+                    Electrical Symbol Detection
+                  </a>
                 </h3>
-                <p class="project-card__context">Computer vision · Machine learning</p>
+                <p class="project-card__context">Computer Vision · Machine Learning</p>
                 <p class="project-card__summary">
-                  Provisional entry. The project description, technologies and case study are being prepared and will be
-                  added after review.
+                  I developed a detector for electrical symbols in construction drawings, then investigated why it
+                  struggled on real sheets. The research evolved into a hybrid system that combines PDF geometry, learned
+                  localization and reference matching, with an interactive demonstration and source-coordinate exports.
                 </p>
                 <div class="project-card__bottom">
+                  <ul aria-label="Technologies" class="tech-list">
+                    <li class="tech-list__item">Python</li>
+                    <li class="tech-list__item">PyTorch</li>
+                    <li class="tech-list__item">YOLOv8</li>
+                    <li class="tech-list__item">OpenCV</li>
+                    <li class="tech-list__item">DINOv2</li>
+                    <li class="tech-list__item">Streamlit</li>
+                  </ul>
                   <div class="project-card__footer">
-                    <span class="project-cta project-cta--pending">Case study forthcoming</span>
+                    <div class="project-card__links">
+                      <a
+                        aria-label="Read case study: Electrical Symbol Detection"
+                        class="project-cta"
+                        href="#electrical-symbol-detection"
+                        id="card-cta-electrical-symbol-detection"
+                      >
+                        <span>Read case study</span> <span aria-hidden="true" class="btn__arrow">→</span>
+                      </a>
+                      <a
+                        aria-label="Source code on GitHub: Engineering Symbol Recognition (opens in a new tab)"
+                        class="project-gh"
+                        href="https://github.com/ducanhnguyen05/engineering-symbol-recognition"
+                        id="card-github-electrical-symbol-detection"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <svg aria-hidden="true" class="project-gh__mark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+                        <span>GitHub</span> <span aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        aria-label="Live demo: Engineering Symbol Recognition on Streamlit (opens in a new tab)"
+                        class="project-gh"
+                        href="https://engineering-symbol-recognition.streamlit.app/"
+                        id="card-demo-electrical-symbol-detection"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <span>Live demo</span> <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                     <span class="status-label status-label--neutral">
                       <span aria-hidden="true" class="status-label__dot"></span>
                       <span class="visually-hidden">Status: </span>In progress
@@ -6585,9 +6706,536 @@
             <div>
               <a
                 class="pager-link pager-link--next"
-                href="#geant4-xrf-simulation"
+                href="#electrical-symbol-detection"
                 id="ai-driven-bim-management--pager-next"
               >
+                <span class="pager-link__dir">Next project →</span>
+                <span class="pager-link__title">Electrical Symbol Detection</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+     CASE STUDY: Electrical Symbol Detection  (opened by links to #electrical-symbol-detection)
+     Copy and metrics: BIM2_PORTFOLIO_PROMPT.md and the public v0.1.0 evaluation notes
+     (engineering-symbol-recognition, docs/evaluation.md). Update values here only.
+     ================================================================== -->
+
+      <article aria-label="Electrical Symbol Detection" class="case-study case" id="electrical-symbol-detection">
+        <div class="container">
+          <a class="case-study__back" href="#projects" id="electrical-symbol-detection--back-to-projects">
+            <span aria-hidden="true">←</span> <span>Back to Projects</span>
+          </a>
+          <header class="case-study__header">
+            <p class="case-study__eyebrow">CASE STUDY 04</p>
+            <h1 class="case-study__title">Electrical Symbol Detection</h1>
+            <span class="status-label status-label--neutral case-study__status">
+              <span aria-hidden="true" class="status-label__dot"></span>
+              <span class="visually-hidden">Status: </span>In progress
+            </span>
+            <p class="case-study__summary">
+              I developed an electrical-symbol detector as part of a team project, then continued the research
+              independently when the model struggled on real drawings. The goal is to locate and recognize electrical
+              installation symbols and preserve their positions in the original drawing, across different Finnish
+              drafting styles.
+            </p>
+            <ul aria-label="Technologies applied" class="tech-list">
+              <li class="tech-list__item">Python</li>
+              <li class="tech-list__item">PyTorch</li>
+              <li class="tech-list__item">YOLOv8</li>
+              <li class="tech-list__item">OpenCV</li>
+              <li class="tech-list__item">DINOv2</li>
+              <li class="tech-list__item">Streamlit</li>
+            </ul>
+            <div class="case-study__sources">
+              <a
+                class="case-study__source"
+                href="https://github.com/ducanhnguyen05/engineering-symbol-recognition"
+                id="electrical-symbol-detection--source-link-0"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <svg aria-hidden="true" class="case-study__source-mark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+                <span>GitHub</span> <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                class="case-study__source"
+                href="https://engineering-symbol-recognition.streamlit.app/"
+                id="electrical-symbol-detection--source-link-1"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>Live demo</span> <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </header>
+          <div aria-label="Project overview facts" class="case-study__facts">
+            <div class="fact-item">
+              <p class="fact-item__label">Context</p>
+              <p class="fact-item__value">RoboAI Academy team project, January–March 2026</p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Role</p>
+              <p class="fact-item__value">
+                Machine learning for electrical symbol detection, followed by independent research and redevelopment
+              </p>
+            </div>
+            <div class="fact-item">
+              <p class="fact-item__label">Demonstration</p>
+              <p class="fact-item__value">Engineering Symbol Recognition v0.1.0</p>
+            </div>
+          </div>
+          <div class="prose">
+            <h2 id="electrical-symbol-detection--my-contribution">My contribution</h2>
+            <p>
+              <strong>Original team project.</strong> I was responsible for developing the machine learning pipeline for
+              electrical symbol detection. I trained and evaluated a YOLOv8 detector on synthetic drawing examples as one
+              part of the team’s broader work.
+            </p>
+            <p>
+              <strong>Independent research.</strong> I set the research direction, reviewed data quality and failure
+              cases, designed controlled comparisons, and developed approaches for candidate localization, mask isolation
+              and reference matching. I used AI-assisted development tools during redevelopment. My responsibilities
+              included technical decisions, defining the evaluation, reviewing implementations and validating results.
+            </p>
+            <p>
+              <strong>Demonstration.</strong> I integrated selected methods into a standalone Python engine and Streamlit
+              interface, then prepared and verified the source release and the configuration for a sample-based cloud
+              demo.
+            </p>
+
+            <h2 id="electrical-symbol-detection--why-the-first-detector-failed">Why the first detector failed</h2>
+            <p>
+              The original synthetic-trained detector missed many marked symbols on the available real drawings. A paired
+              test with the same regions and checkpoint confirmed that whole-page downscaling could erase useful detail.
+              Keeping native pixels recovered some detections, but the tested tiling settings still produced many
+              unmatched candidates.
+            </p>
+            <p>
+              The benchmark used two floors of one building. Differences in drawing context, limited synthetic variation
+              and draft-specific symbol shapes remained plausible contributors. Wires and text also interfered with
+              candidate isolation. I chose to control scale and evaluate localization, isolation and identity separately
+              before investing in more synthetic data or a larger detector.
+            </p>
+            <!-- Figure 1 (01-problem-illustration.svg) goes here once the asset package is supplied. -->
+
+            <h2 id="electrical-symbol-detection--research-evolution">Research evolution</h2>
+            <p>
+              Auditing the labels and benchmarking external detectors clarified where the first model struggled.
+              Contextual crops then showed that stock YOLOv8n could learn a small symbol proxy when it occupied enough
+              pixels, and that realistic clutter improved precision in the controlled setting. Transfer to real drawings
+              remained limited.
+            </p>
+            <p>
+              I tested native PDF paths as another source of candidates and built an explicit reference matching stage.
+              Later experiments compared box detection with instance segmentation on the same scenes. This exposed a
+              separate problem: even a well-localized crop can lose the mark that distinguishes two symbols. The next
+              stages tested grayscale preservation, visual retrieval and decisions that can leave uncertain identities
+              for review. Selected methods became the v0.1.0 demonstration.
+            </p>
+            <div class="prose-embed prose-embed--wide">
+              <figure aria-labelledby="electrical-symbol-detection--evolution-caption" class="evo-figure">
+                <ol aria-label="Research milestones" class="milestones milestones--7">
+                  <li class="milestones__item">
+                    <span class="milestones__version">1</span>
+                    <span class="milestones__title">Team detector</span>
+                  </li>
+                  <li class="milestones__item">
+                    <span class="milestones__version">2</span>
+                    <span class="milestones__title">Data audit</span>
+                  </li>
+                  <li class="milestones__item">
+                    <span class="milestones__version">3</span>
+                    <span class="milestones__title">Contextual crops</span>
+                  </li>
+                  <li class="milestones__item">
+                    <span class="milestones__version">4</span>
+                    <span class="milestones__title">PDF and reference matching</span>
+                  </li>
+                  <li class="milestones__item">
+                    <span class="milestones__version">5</span>
+                    <span class="milestones__title">Segmentation</span>
+                  </li>
+                  <li class="milestones__item">
+                    <span class="milestones__version">6</span>
+                    <span class="milestones__title">Fine-feature recognition</span>
+                  </li>
+                  <li class="milestones__item milestones__item--marked">
+                    <span class="milestones__version">7</span>
+                    <span class="milestones__title">v0.1.0 demonstration</span>
+                  </li>
+                </ol>
+                <figcaption class="shots__note" id="electrical-symbol-detection--evolution-caption">
+                  Seven milestones link the original team detector to the standalone demonstration.
+                </figcaption>
+              </figure>
+            </div>
+
+            <h2 id="electrical-symbol-detection--system-architecture">System architecture</h2>
+            <p>
+              <strong>Vector route.</strong> PyMuPDF extracts native PDF paths and renders local views. Compact path
+              groups become candidates. OpenCV compares their geometry with reference shapes. Results preserve the page
+              location through export.
+            </p>
+            <p>
+              <strong>Learned raster route.</strong> PyMuPDF renders a PDF, or the engine reads an image, then splits the
+              selected region into overlapping tiles. PyTorch and YOLOv8n propose generic symbol boxes. Raw crops can
+              provide geometric suggestions for review. YOLOv8n-seg adds a per-instance mask. With the optional local
+              DINOv2 model and a gallery, the segmentation route uses feathered grayscale crops for visual retrieval and
+              geometric verification. MobileNetV3 was evaluated in the research.
+            </p>
+            <p>
+              The engine can record accepted, uncertain and unknown decisions, or a candidate with no reference decision.
+              The electrical gallery in the demonstration uses review-only suggestions.
+            </p>
+            <div class="prose-embed prose-embed--wide">
+              <figure aria-labelledby="electrical-symbol-detection--dg-esr-caption" class="arch-figure diagram">
+                <div class="arch-figure__canvas diagram__canvas">
+                  <div class="dg-esr">
+                    <div class="dg-node dg-esr__full">
+                      <p class="dg-node__kicker">Input</p>
+                      <p class="dg-node__title">PDF drawing or raster image</p>
+                      <p class="dg-node__sub">Validate · preview · choose page and region</p>
+                    </div>
+                    <div aria-hidden="true" class="dg-arrow dg-arrow--v"><span class="dg-arrow__line"></span></div>
+                    <div aria-hidden="true" class="dg-arrow dg-arrow--v dg-esr__pair2"><span class="dg-arrow__line"></span></div>
+                    <div class="dg-group">
+                      <p class="dg-group__label">Vector route</p>
+                      <ol class="dg-stack">
+                        <li class="dg-node">
+                          <p class="dg-node__title">Native PDF paths</p>
+                          <p class="dg-node__sub">PyMuPDF extraction and local views</p>
+                        </li>
+                        <li class="dg-node">
+                          <p class="dg-node__title">Compact path groups</p>
+                          <p class="dg-node__sub">Become candidates</p>
+                        </li>
+                        <li class="dg-node">
+                          <p class="dg-node__title">Geometry matching</p>
+                          <p class="dg-node__sub">OpenCV comparison with reference shapes</p>
+                        </li>
+                      </ol>
+                    </div>
+                    <div class="dg-group">
+                      <p class="dg-group__label">Learned raster route · local</p>
+                      <ol class="dg-stack">
+                        <li class="dg-node">
+                          <p class="dg-node__title">Render and tile</p>
+                          <p class="dg-node__sub">Overlapping tiles keep native detail</p>
+                        </li>
+                        <li class="dg-node">
+                          <p class="dg-node__title">YOLOv8n boxes or YOLOv8n-seg masks</p>
+                          <p class="dg-node__sub">PyTorch · generic symbol localization</p>
+                        </li>
+                        <li class="dg-node dg-node--dashed">
+                          <p class="dg-node__title">Optional DINOv2 retrieval</p>
+                          <p class="dg-node__sub">Feathered grayscale crops · geometric verification</p>
+                        </li>
+                      </ol>
+                    </div>
+                    <div aria-hidden="true" class="dg-arrow dg-arrow--v"><span class="dg-arrow__line"></span></div>
+                    <div aria-hidden="true" class="dg-arrow dg-arrow--v dg-esr__pair2"><span class="dg-arrow__line"></span></div>
+                    <div class="dg-node dg-node--accent dg-esr__full">
+                      <p class="dg-node__kicker">Reference decision</p>
+                      <p class="dg-node__title">Accepted · uncertain · unknown · no decision</p>
+                    </div>
+                    <div aria-hidden="true" class="dg-arrow dg-arrow--v dg-esr__full"><span class="dg-arrow__line"></span></div>
+                    <div class="dg-node dg-esr__full">
+                      <p class="dg-node__kicker">Output</p>
+                      <p class="dg-node__title">Original drawing coordinates</p>
+                      <p class="dg-node__sub">Streamlit review · JSON and CSV in PDF points or original raster pixels</p>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="arch-figure__caption" id="electrical-symbol-detection--dg-esr-caption">
+                  <span class="arch-figure__tag">Hybrid architecture</span>
+                  Native PDF geometry and local raster inference feed reference decisions and export original drawing
+                  coordinates.
+                  <button class="diagram-zoom" data-zoom="" hidden type="button">Enlarge diagram</button>
+                </figcaption>
+              </figure>
+            </div>
+
+            <h2 id="electrical-symbol-detection--core-features">Core features</h2>
+            <p>
+              The full local Streamlit app supports native PDF analysis, authorized-model detection and segmentation,
+              candidate and reference inspection, and interactive region selection. Overlapping tiles preserve fine detail
+              on large drawings. The local Large drawing mode bounds how much work is processed. JSON and CSV keep page
+              and coordinate information in PDF points or original raster pixels.
+            </p>
+            <div class="prose-embed prose-embed--wide">
+              <div class="shots shots__row shots--compare">
+                <figure class="shot">
+                  <p class="shot__label">Full local app · Detection</p>
+                  <a class="shot__link" data-caption="Full local app · YOLOv8n detection on the CC0 Innerscene apartment drawing. Boxes provide locations and the inspector shows review-only evidence." data-lightbox="" href="images/bim2/04a-local-detection.webp">
+                    <img alt="Local detection interface with candidate boxes on an apartment electrical plan and a crop beside its leading geometric reference." decoding="async" height="1736" loading="lazy" src="images/bim2/04a-local-detection.webp" width="2000" />
+                  </a>
+                  <figcaption class="shot__caption">Full local app · YOLOv8n detection on the CC0 Innerscene apartment drawing. Boxes provide locations and the inspector shows review-only evidence.</figcaption>
+                </figure>
+                <figure class="shot">
+                  <p class="shot__label">Full local app · Segmentation</p>
+                  <a class="shot__link" data-caption="Full local app · YOLOv8n-seg on the same sample. The inspector shows the selected candidate’s predicted mask." data-lightbox="" href="images/bim2/04b-local-segmentation.webp">
+                    <img alt="Local segmentation interface with candidate markers and an inspector showing a crop, predicted mask, grayscale crop and reference." decoding="async" height="1736" loading="lazy" src="images/bim2/04b-local-segmentation.webp" width="2000" />
+                  </a>
+                  <figcaption class="shot__caption">Full local app · YOLOv8n-seg on the same sample. The inspector shows the selected candidate’s predicted mask.</figcaption>
+                </figure>
+              </div>
+              <div class="shots shots--workflow">
+                <figure class="shot shots--workflow__inspector">
+                  <a class="shot__link" data-caption="Full local app · An uncertain candidate with its predicted mask, feathered grayscale crop and leading electrical reference." data-lightbox="" href="images/bim2/07-local-reference-inspector.webp">
+                    <img alt="Candidate inspector with an Uncertain result and four panels showing an original crop, a predicted mask, a feathered grayscale crop and the leading reference." decoding="async" height="1950" loading="lazy" src="images/bim2/07-local-reference-inspector.webp" width="636" />
+                  </a>
+                  <figcaption class="shot__caption">Full local app · An uncertain candidate with its predicted mask, feathered grayscale crop and leading electrical reference.</figcaption>
+                </figure>
+                <div class="shots--workflow__steps">
+                  <figure class="shot">
+                    <a class="shot__link" data-caption="Full local app · Drag to select a region on the approved apartment sample before analysis." data-lightbox="" href="images/bim2/08-local-region-selection.webp">
+                      <img alt="Vector-mode preview of an apartment plan with a blue rectangle over the selected analysis region." decoding="async" height="1736" loading="lazy" src="images/bim2/08-local-region-selection.webp" width="2000" />
+                    </a>
+                    <figcaption class="shot__caption">Full local app · Drag to select a region on the approved apartment sample before analysis.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a class="shot__link" data-caption="Full local app · Review original PDF coordinates and export candidate rows as JSON or CSV." data-lightbox="" href="images/bim2/09-local-coordinate-export.webp">
+                      <img alt="Coordinate table with candidate IDs, uncertainty states and PDF bounding boxes below JSON and CSV download buttons." decoding="async" height="860" loading="lazy" src="images/bim2/09-local-coordinate-export.webp" width="1372" />
+                    </a>
+                    <figcaption class="shot__caption">Full local app · Review original PDF coordinates and export candidate rows as JSON or CSV.</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <p class="shots__note">
+                <a href="https://www.innerscene.com/tools/library/drawings/sample-electrical-layout-apartment-1-50-b795a7e1" rel="noopener noreferrer" target="_blank">Innerscene apartment sample <span aria-hidden="true">↗</span></a>,
+                CC0 1.0. Captured in Engineering Symbol Recognition v0.1.0. Select any image to enlarge it.
+              </p>
+            </div>
+
+            <h2 id="electrical-symbol-detection--engineering-evaluation">Engineering evaluation</h2>
+            <p>
+              The headline results come from the historical ELINA benchmark: generic symbol localization on
+              <strong>800 placements in 80 scenes</strong>, with one-to-one box matching at IoU 0.50 and YOLOv8n-seg
+              averaged across three seeds. They are not Finnish electrical device classification accuracy.
+            </p>
+            <div class="prose-embed">
+              <ul aria-label="Main results" class="kpis">
+                <li class="kpi">
+                  <p class="kpi__value">84.04%</p>
+                  <p class="kpi__label">Localization recall, up from 32.63% with classical proposals</p>
+                </li>
+                <li class="kpi">
+                  <p class="kpi__value">94.8%</p>
+                  <p class="kpi__label">Fewer false candidates per scene (36.74 → 1.92)</p>
+                </li>
+                <li class="kpi">
+                  <p class="kpi__value">0.615</p>
+                  <p class="kpi__label">Mean mask IoU, up from 0.331 for classical isolation</p>
+                </li>
+              </ul>
+            </div>
+            <div class="prose-embed prose-embed--wide">
+              <div class="evalpair">
+                <figure aria-labelledby="electrical-symbol-detection--loc-caption" class="arch-figure evalp">
+                  <div class="arch-figure__canvas evalp__canvas">
+                    <p class="evalp__title">Generic symbol localization · box recall at IoU 0.50</p>
+                    <table class="evalp__table">
+                      <caption class="visually-hidden">Localization recall on 800 placements in 80 historical ELINA scenes</caption>
+                      <thead class="visually-hidden">
+                        <tr><th scope="col">Method</th><th scope="col">Recall</th><th scope="col">Value</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr class="evalp__row">
+                          <th class="evalp__label" scope="row">Classical proposals</th>
+                          <td class="evalp__meter"><span aria-hidden="true" class="evalp__track"><span class="evalp__fill" style="--w: 32.63%"></span></span></td>
+                          <td class="evalp__value">32.63%</td>
+                        </tr>
+                        <tr class="evalp__row evalp__row--overall">
+                          <th class="evalp__label" scope="row">YOLOv8n-seg</th>
+                          <td class="evalp__meter"><span aria-hidden="true" class="evalp__track"><span class="evalp__fill" style="--w: 84.04%"></span></span></td>
+                          <td class="evalp__value">84.04% <span class="evalp__unit">mean of three seeds</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <figcaption class="arch-figure__caption" id="electrical-symbol-detection--loc-caption">
+                    Historical ELINA box recall at IoU 0.50. Classical proposals reached 32.63% and YOLOv8n-seg averaged
+                    84.04% across three seeds.
+                  </figcaption>
+                </figure>
+                <figure aria-labelledby="electrical-symbol-detection--iso-caption" class="arch-figure evalp">
+                  <div class="arch-figure__canvas evalp__canvas">
+                    <p class="evalp__title">Foreground isolation · mean mask IoU</p>
+                    <table class="evalp__table">
+                      <caption class="visually-hidden">Mean foreground mask IoU on 2,017 paired box exposures</caption>
+                      <thead class="visually-hidden">
+                        <tr><th scope="col">Method</th><th scope="col">Mask IoU</th><th scope="col">Value</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr class="evalp__row">
+                          <th class="evalp__label" scope="row">Classical isolation</th>
+                          <td class="evalp__meter"><span aria-hidden="true" class="evalp__track"><span class="evalp__fill" style="--w: 33.1%"></span></span></td>
+                          <td class="evalp__value">0.331</td>
+                        </tr>
+                        <tr class="evalp__row evalp__row--overall">
+                          <th class="evalp__label" scope="row">Learned native projection</th>
+                          <td class="evalp__meter"><span aria-hidden="true" class="evalp__track"><span class="evalp__fill" style="--w: 61.5%"></span></span></td>
+                          <td class="evalp__value">0.615</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <figcaption class="arch-figure__caption" id="electrical-symbol-detection--iso-caption">
+                    On the same matched boxes, mean mask IoU was 0.331 for classical isolation and 0.615 for the learned
+                    native projection.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Localization is not recognition. At a frozen Phase 15 operating point, the fixed-gallery segmentation
+              hybrid produced <strong>12 true positives, 19 false positives and 132 false negatives</strong>, with
+              <strong>38.7% precision and 8.3% recall</strong>. Accepted recognition counts missed targets and
+              abstentions, so this low recall is a material limitation. Independent Finnish building validation is still
+              pending.
+            </p>
+            <details class="perf method">
+              <summary class="perf__summary">Evaluation methodology and limitations</summary>
+              <div class="method__body">
+                <p>
+                  <strong>Localization.</strong> Classical proposals found 32.63% of placements and YOLOv8n-seg averaged
+                  84.04% across three seeds, on 800 placements in 80 historical ELINA scenes with one-to-one box matching
+                  at IoU 0.50. False candidates fell from 36.74 to 1.92 per scene. These values measure generic symbol
+                  localization, not symbol identity.
+                </p>
+                <p>
+                  <strong>Isolation.</strong> On the same 2,017 matched segmentation box exposures, mean foreground mask
+                  IoU rose from 0.331 for classical isolation to 0.615 for learned native projection.
+                </p>
+                <p>
+                  <strong>Retrieval.</strong> Preserving grayscale helped retain details that binary masks could discard.
+                  In the 400-reference ELINA gallery, MobileNetV3 ranked the target first in 505/2,017 localized exposures,
+                  and higher-resolution DINOv2 in 516/2,017. The paired difference remains uncertain. First-ranked
+                  retrieval measures the shortlist after localization.
+                </p>
+                <p>
+                  <strong>Accepted recognition.</strong> The Phase 15 hybrid result (12 true positives, 19 false
+                  positives, 132 false negatives; 38.7% precision, 8.3% recall) also counts missed targets and
+                  abstentions.
+                </p>
+                <p>
+                  <strong>Electrical development diagnostic.</strong> A separate IPVBA-ELEC diagnostic ranked 896/1,239
+                  enrolled electrical labels first. It used supplied symbol locations and provisional drawing groups.
+                  Building independence remains unverified.
+                </p>
+                <p>
+                  <a href="https://github.com/ducanhnguyen05/engineering-symbol-recognition/blob/v0.1.0/docs/evaluation.md" rel="noopener noreferrer" target="_blank">Public evaluation notes <span aria-hidden="true">↗</span></a>
+                  ·
+                  <a href="https://ri.conicet.gov.ar/handle/11336/260283" rel="noopener noreferrer" target="_blank">IPVBA-ELEC dataset <span aria-hidden="true">↗</span></a>
+                </p>
+              </div>
+            </details>
+
+            <h2 id="electrical-symbol-detection--public-application-and-deployment">Public application and deployment</h2>
+            <p>
+              The v0.1.0 source is available on GitHub. The public Streamlit demo uses the separate
+              <code>streamlit-cloud</code> branch to run live vector calculations on bundled drawings. It supports region
+              selection, reference inspection, JSON and CSV downloads, and a research page with approved captures from
+              the learned local modes. The full local app adds file uploads, learned inference and Large drawing mode.
+              Trained checkpoints and private datasets remain outside the source distribution.
+              <a href="https://github.com/ducanhnguyen05/engineering-symbol-recognition/tree/v0.1.0" rel="noopener noreferrer" target="_blank">Tagged source <span aria-hidden="true">↗</span></a>
+              ·
+              <a href="https://github.com/ducanhnguyen05/engineering-symbol-recognition/blob/streamlit-cloud/STREAMLIT_CLOUD_DEPLOYMENT.md" rel="noopener noreferrer" target="_blank">Cloud build <span aria-hidden="true">↗</span></a>
+            </p>
+            <div class="prose-embed">
+              <div class="perf__scroll">
+                <table class="perf__table modes__table">
+                  <caption class="visually-hidden">Capabilities of the full local app and the Streamlit Cloud build</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col"><span class="visually-hidden">Capability</span></th>
+                      <th scope="col">Full local app</th>
+                      <th scope="col">Streamlit Cloud build</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Inputs</th>
+                      <td>PDF or raster upload, or samples</td>
+                      <td>Bundled PDF samples</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Analysis</th>
+                      <td>Native vector geometry, plus YOLOv8n boxes and YOLOv8n-seg masks with authorized weights</td>
+                      <td>Live vector sample analysis</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Reference evidence</th>
+                      <td>Geometry and optional local DINOv2 retrieval on the segmentation route</td>
+                      <td>Geometric reference inspection</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Workflow</th>
+                      <td>Region selection, JSON/CSV and local Large drawing mode</td>
+                      <td>Region selection, JSON/CSV and the research gallery</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="prose-embed">
+              <figure class="shot">
+                <p class="shot__label">Live Streamlit Cloud demo · Vector analysis</p>
+                <a class="shot__link" data-caption="Live Streamlit Cloud demo · Vector recognition on the bundled Innerscene apartment sample, captured 22 December 2026. Suggestions are review-only; uploads and learned-model inference need the full local app." data-lightbox="" href="images/bim2/10-cloud-vector-analysis.webp">
+                  <img alt="The public Streamlit demo after analysing the bundled apartment plan with vector recognition: 38 candidates, 0 accepted, 17 uncertain and 21 unknown, a review-only notice, labelled candidates on the drawing and a candidate inspector comparing a crop with its leading reference." decoding="async" height="1250" loading="lazy" src="images/bim2/10-cloud-vector-analysis.webp" width="2000" />
+                </a>
+                <figcaption class="shot__caption">
+                  Live Streamlit Cloud demo · Vector recognition on the bundled Innerscene apartment sample, captured
+                  22 December 2026. Suggestions are review-only; uploads and learned-model inference need the full local app.
+                </figcaption>
+              </figure>
+            </div>
+
+            <h2 id="electrical-symbol-detection--current-status-and-future-development">Current status and future development</h2>
+            <p>
+              Phase 16 is complete, Phase 17 is pending approval, and the research remains <strong>In progress</strong>.
+              Independent Finnish building validation is still pending. The next priorities are expert-reviewed symbol
+              references, preserving small distinguishing marks, improving family and exact identity decisions, and
+              calibrating rejection of unknown symbols across buildings and drawing styles.
+            </p>
+          </div>
+          <aside aria-labelledby="electrical-symbol-detection--evidence-heading" class="evidence-box">
+            <h2 class="evidence-box__title" id="electrical-symbol-detection--evidence-heading">Project links</h2>
+            <ul class="evidence-box__list">
+              <li>
+                <a class="evidence-box__link" href="https://github.com/ducanhnguyen05/engineering-symbol-recognition/tree/v0.1.0" id="electrical-symbol-detection--evidence-link-0" rel="noopener noreferrer" target="_blank">
+                  Source code at v0.1.0 <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="evidence-box__link" href="https://engineering-symbol-recognition.streamlit.app/" id="electrical-symbol-detection--evidence-link-1" rel="noopener noreferrer" target="_blank">
+                  Live demo <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="evidence-box__link" href="https://github.com/ducanhnguyen05/engineering-symbol-recognition/blob/v0.1.0/docs/evaluation.md" id="electrical-symbol-detection--evidence-link-2" rel="noopener noreferrer" target="_blank">
+                  Evaluation notes <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="evidence-box__link" href="https://github.com/ducanhnguyen05/engineering-symbol-recognition/blob/streamlit-cloud/STREAMLIT_CLOUD_DEPLOYMENT.md" id="electrical-symbol-detection--evidence-link-3" rel="noopener noreferrer" target="_blank">
+                  Cloud build guide <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
+          <nav aria-label="Case study pagination" class="case-study__pager">
+            <div>
+              <a class="pager-link" href="#ai-driven-bim-management" id="electrical-symbol-detection--pager-prev">
+                <span class="pager-link__dir">← Previous project</span>
+                <span class="pager-link__title">BIM Intelligence Platform</span>
+              </a>
+            </div>
+            <div>
+              <a class="pager-link pager-link--next" href="#geant4-xrf-simulation" id="electrical-symbol-detection--pager-next">
                 <span class="pager-link__dir">Next project →</span>
                 <span class="pager-link__title">Geant4 XRF Simulation</span>
               </a>
@@ -6695,9 +7343,9 @@
           </div>
           <nav aria-label="Case study pagination" class="case-study__pager">
             <div>
-              <a class="pager-link" href="#ai-driven-bim-management" id="geant4-xrf-simulation--pager-prev">
+              <a class="pager-link" href="#electrical-symbol-detection" id="geant4-xrf-simulation--pager-prev">
                 <span class="pager-link__dir">← Previous project</span>
-                <span class="pager-link__title">BIM Intelligence Platform</span>
+                <span class="pager-link__title">Electrical Symbol Detection</span>
               </a>
             </div>
             <div></div>
